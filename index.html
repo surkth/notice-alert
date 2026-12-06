@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>경영·기술지도사 인력풀 등록 일정</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* LAYOUT sticky white header with tabs | navy hero: title, 4 clickable figures, one filter box |
+   notice feed (wide) + sticky sidebar (expected openings, needs checking, alerts, favourites) | pool table | guide
+   COLOUR slate ground, navy hero, blue accent, red = closing within 7 days, amber = needs checking. Every figure is real data. */
+:root{--bg:#f8fafc;--panel:#fff;--ink:#0f172a;--mute:#64748b;--rule:#e2e8f0;--soft:#f1f5f9;--navy:#0f172a;--blue:#2563eb;--red:#e11d48;--amber:#d97706;--green:#059669}
+*{box-sizing:border-box;min-width:0}
+html{scrollbar-gutter:stable;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Pretendard Variable",Pretendard,system-ui,sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+button,select,input{font:inherit}
+/* header */
+.hd{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.hd .wrap{display:flex;align-items:center;gap:16px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo i{width:36px;height:36px;border-radius:10px;background:var(--navy);display:grid;place-items:center;font-style:normal}
+.logo i svg{width:20px;height:20px;color:#60a5fa}
+.logo b{display:block;font-size:16px;font-weight:800;letter-spacing:-.03em}
+.logo small{display:block;font-size:11px;color:var(--mute);margin-top:-2px}
+.tabs{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:600;color:#475569;padding:8px 13px;border-radius:9px}
+.tabs a:hover{background:var(--soft);color:var(--ink)}
+.tabs a.on{background:var(--navy);color:#fff}
+.tabs a em{font-style:normal;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;min-width:2.6em;text-align:center;box-sizing:border-box;background:#dbeafe;color:#1e40af;border-radius:99px;padding:0 7px}
+.tabs a.on em{background:#1e3a8a;color:#bfdbfe}
+.tabs a.off{opacity:.45;pointer-events:none}
+.tg{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;text-decoration:none;color:#334155;border:1px solid var(--rule);border-radius:9px;padding:7px 11px}
+.tg:hover{background:var(--soft)}
+.tg svg{width:15px;height:15px;color:#229ed9}
+.tg[hidden]{display:none}
+/* hero */
+.hero{background:linear-gradient(180deg,#0f172a,#0f172a 60%,#111c33);color:#fff;padding:28px 0 34px}
+.hrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:22px}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#93c5fd;background:rgba(59,130,246,.15);border:1px solid rgba(96,165,250,.3);border-radius:7px;padding:4px 10px;margin-bottom:10px}
+.badge i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.2)}
+.hero h1{margin:0;font-size:clamp(23px,3vw,31px);font-weight:800;letter-spacing:-.035em;line-height:1.25}
+.hero h1 span{color:#60a5fa}
+.hero p{margin:6px 0 0;color:#94a3b8;font-size:14px}
+.upd{font-size:12px;color:#94a3b8}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.kpi{display:block;text-decoration:none;color:#fff;background:rgba(30,41,59,.7);border:1px solid rgba(51,65,85,.8);border-radius:14px;padding:15px 16px;transition:background .15s;cursor:pointer;text-align:left}
+.kpi:hover{background:#1e293b}
+.kpi .t{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#cbd5e1;margin-bottom:8px}
+.kpi .t i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:14px}
+.kpi b{font-size:clamp(24px,2.6vw,30px);font-weight:800;letter-spacing:-.02em}
+.kpi b small{font-size:.5em;margin-left:2px}
+.kpi span{font-size:12px;margin-left:6px;color:#94a3b8}
+.kpi.r b{color:#fda4af}
+/* filter box */
+.fbox{background:var(--panel);color:var(--ink);border-radius:18px;padding:16px 18px;box-shadow:0 10px 30px rgba(2,6,23,.25)}
+.srow{display:flex;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--soft)}
+.sbox{position:relative;flex:1}
+.sbox svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#94a3b8}
+.sbox input{width:100%;padding:10px 12px 10px 38px;border-radius:12px;background:#f8fafc;border:1px solid var(--rule);font-size:14px}
+.sbox input:focus{outline:2px solid var(--blue);background:#fff}
+.reset{flex:none;font-size:13px;font-weight:600;color:#475569;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:0 14px;cursor:pointer}
+.reset:hover{background:var(--soft)}
+.frows{padding-top:12px;display:grid;gap:10px}
+.fr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.fr>b{width:6.6em;font-size:12px;color:var(--mute);flex:none;white-space:nowrap}
+.chip{font-size:13px;font-weight:500;border:0;background:var(--soft);color:#334155;border-radius:9px;padding:6px 12px;cursor:pointer}
+.chip:hover{background:#e2e8f0}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;font-weight:600}
+.fr select{font-size:13px;border:1px solid var(--rule);border-radius:9px;padding:6px 10px;background:#fff}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* main */
+.main{display:grid;grid-template-columns:minmax(0,68fr) minmax(0,32fr);gap:26px;align-items:start;padding:28px 0}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:11px 16px;margin-bottom:14px}
+.bar h2{margin:0;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+.cnt{font-size:12px;font-weight:700;color:#1d4ed8;background:#eff6ff;border:1px solid #dbeafe;border-radius:99px;padding:1px 9px}
+.bar select{font-size:13px;border:1px solid var(--rule);border-radius:9px;padding:5px 9px;background:#f8fafc}
+.feed{display:grid;gap:14px}
+.job{background:var(--panel);border:1px solid var(--rule);border-radius:18px;padding:18px 20px;transition:border-color .15s,box-shadow .15s}
+.job:hover{border-color:#93c5fd;box-shadow:0 8px 24px rgba(37,99,235,.08)}
+.chip i{font-style:normal;font-size:11px;color:var(--mute);margin-left:3px}.chip[aria-pressed="true"] i{color:inherit;opacity:.75}
+.chip.zero{opacity:.45}
+.noend{color:var(--amber);font-weight:600}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.cp{font-size:12px;font-weight:600;border-radius:7px;padding:3px 9px;background:var(--soft);color:#475569;border:1px solid transparent;white-space:nowrap}
+.cp.ok{background:#dcfce7;color:#166534}
+.cp.pool{background:#fef3c7;color:#92400e}
+.cp.new{background:#ecfdf5;color:#047857}.cp.new::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#10b981;margin-right:6px;vertical-align:1px}
+.cp.dd{background:#eff6ff;color:#1d4ed8;border-color:#dbeafe}.cp.dd.hot{background:#fff1f2;color:var(--red);border-color:#fecdd3}
+.cp.fit{background:#2563eb;color:#fff}.cp.fit.lo{background:#e2e8f0;color:#475569}
+.job{cursor:pointer}.job .mb{margin-bottom:0}
+.og{display:inline-flex;align-items:center;font-size:12px;font-weight:700;text-decoration:none;background:var(--navy);color:#fff;border-radius:9px;padding:5px 11px}.og:hover{background:#1e40af}
+.dim{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:90;opacity:0;pointer-events:none;transition:opacity .2s}
+.dim.on{opacity:1;pointer-events:auto}
+.drw{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:#fff;z-index:91;box-shadow:-12px 0 40px rgba(15,23,42,.18);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}
+.drw.on{transform:none}
+.drw header{display:flex;align-items:flex-start;gap:10px;padding:20px 22px 14px;border-bottom:1px solid var(--rule)}
+.drw header>div{flex:1;min-width:0}.drw .ag{margin:0 0 4px}.drw h3{margin:0;font-size:17px;line-height:1.4}
+.drw .x{border:0;background:var(--soft);border-radius:10px;width:34px;height:34px;font-size:18px;cursor:pointer;flex:none}
+.drw .bd{flex:1;overflow:auto;padding:18px 22px}
+.drw .sum{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:1.6}
+.drw .sum b{display:block;color:#93c5fd;font-size:12px;margin-bottom:8px}.drw .sum ul{margin:0;padding-left:18px}.drw .sum li+li{margin-top:4px}
+.drw .fits{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.drw .fits>div{border:1px solid var(--rule);border-radius:12px;padding:10px 12px;font-size:12px;color:#64748b}
+.drw .fits strong{display:block;font-size:20px;color:#1d4ed8;margin-top:2px}
+.drw .fbar{display:block;height:6px;padding:0;border:0;background:#e2e8f0;border-radius:3px;margin-top:6px;overflow:hidden}.drw .fbar i{display:block;height:100%;background:#2563eb}
+.drw dl{display:grid;grid-template-columns:76px 1fr;gap:9px 12px;margin:0;font-size:13.5px;line-height:1.55}
+.drw dt{color:#64748b}.drw dd{margin:0;font-weight:600}.drw dd ul{margin:0;padding-left:16px}
+.drw .note{font-size:12px;color:#94a3b8;margin:14px 0 0}
+.drw footer{padding:14px 22px;border-top:1px solid var(--rule)}
+.cp.c경영{background:#fffbeb;color:#92400e;border-color:#fde68a}.cp.c기술{background:#eef2ff;color:#4338ca;border-color:#c7d2fe}.cp.c공통,.cp.c{background:#fff;border-color:var(--rule)}
+.fv{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;border:1px solid var(--rule);background:#fff;border-radius:9px;padding:4px 10px;color:#64748b;cursor:pointer}
+.fv:hover{color:var(--ink)}
+.fv.on{color:#b45309;border-color:#fcd34d;background:#fffbeb}
+.fv.s{margin:0 6px 0 0;border:0;background:transparent;padding:0;font-size:15px;color:#cbd5e1}.fv.s.on{color:#f59e0b;background:transparent}
+.job .ag{font-size:12px;font-weight:700;color:#1e40af}
+.job h3{margin:3px 0 12px;font-size:17px;line-height:1.4;font-weight:700}
+.job:hover h3{color:#1d4ed8}
+.mb{background:#f8fafc;border:1px solid #f1f5f9;border-radius:12px;padding:11px 13px;font-size:13px;display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:6px 12px;margin:0 0 14px}
+.mb dt{color:#94a3b8;font-weight:500}.mb dd{margin:0;font-weight:600;color:#1e293b}
+.act{display:flex;justify-content:flex-end;gap:8px}
+.act a{font-size:13px;font-weight:700;text-decoration:none;border-radius:11px;padding:8px 14px}
+.act .p{background:var(--navy);color:#fff}.act .p:hover{background:#1e40af}
+.act .s2{border:1px solid var(--rule);color:#334155}.act .s2:hover{background:var(--soft)}
+.empty{background:linear-gradient(180deg,#f8fbff,#fff);border:1px dashed #bfdbfe;border-radius:18px;padding:34px 22px 28px;text-align:center;color:var(--mute);font-size:14px}
+.empty h3{margin:14px 0 6px;font-size:18px;color:#0f172a}.empty p{margin:0 auto;max-width:460px;line-height:1.6;word-break:keep-all}
+.em-ic{position:relative;width:64px;height:64px;margin:0 auto;border-radius:50%;background:#eff6ff;display:grid;place-items:center;font-size:28px}
+.em-pulse{position:absolute;inset:0;border-radius:50%;border:2px solid #93c5fd;animation:emp 2.4s ease-out infinite}
+@keyframes emp{from{transform:scale(1);opacity:.9}to{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.em-pulse{animation:none}}
+.em-info{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 0}
+.em-info>div{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:10px 16px;min-width:150px;text-align:left}
+.em-info span{display:block;font-size:11.5px;color:#94a3b8}.em-info b{display:block;font-size:15px;color:#1d4ed8;margin:2px 0}.em-info small{font-size:12px;color:#64748b}
+.em-act{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+.em-b{font:inherit;font-size:13px;font-weight:700;text-decoration:none;border-radius:11px;padding:9px 16px;border:1px solid var(--rule);background:#fff;color:#334155;cursor:pointer}
+.em-b.p{background:var(--navy);border-color:var(--navy);color:#fff}.em-b:hover{filter:brightness(.97)}
+.more{width:100%;margin-top:12px;font-size:14px;font-weight:600;border:1px solid var(--rule);background:var(--panel);border-radius:12px;padding:10px;cursor:pointer}
+.more:hover{background:var(--soft)}
+/* sidebar */
+.side{position:sticky;top:80px;display:grid;gap:18px}
+.w{background:var(--panel);border:1px solid var(--rule);border-radius:18px;overflow:hidden}
+.wh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;font-size:13px;font-weight:800}
+.wh.dk{background:var(--navy);color:#fff}
+.wh small{font-size:11px;font-weight:500;color:#94a3b8}
+.wb{padding:6px 16px 14px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid #f1f5f9;text-decoration:none}
+.li:last-child{border-bottom:0}
+.li b{font-size:13px;font-weight:700}
+.li span{font-size:12px;color:var(--mute);grid-column:1}
+.li em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-size:12px;font-weight:700;color:#1d4ed8;background:#eff6ff;border-radius:7px;padding:3px 8px;white-space:nowrap}
+.li em.a{color:var(--amber);background:#fffbeb}.li em.r{color:var(--red);background:#fff1f2}
+.li:hover b{color:#1d4ed8}
+.wnote{font-size:12px;color:var(--mute);margin:8px 0 0;line-height:1.5}
+.wlink{display:block;font-size:12px;font-weight:700;color:#1d4ed8;text-decoration:none;margin-top:8px}
+.tgbox p{font-size:13px;color:#475569;margin:2px 0 12px}
+.tgbtn{display:flex;justify-content:center;align-items:center;gap:6px;font-size:13px;font-weight:700;text-decoration:none;color:#fff;background:#229ed9;border-radius:11px;padding:9px}
+.tgbtn.off{background:var(--soft);color:var(--mute);pointer-events:none}
+/* pool table */
+.sec{padding:8px 0 28px}
+.sech{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:12px}
+.sech h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.03em}
+.sech small{color:var(--mute);font-size:13px}
+.gch{display:flex;flex-wrap:wrap;gap:6px}
+.pool-h{justify-content:flex-start}.pool-h .search2{margin-left:auto}
+.tbl{background:var(--panel);border-radius:18px;border:1px solid var(--rule);overflow:hidden}
+.tr{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1.6fr) 130px 84px;gap:12px;align-items:center;padding:9px 16px 9px 40px;border-top:1px solid var(--rule);font-size:14px;position:relative}
+.tr:not(.h)::before{content:"";position:absolute;left:22px;top:0;bottom:0;border-left:2px solid #e2e8f0}
+.tr.h{border-top:0;background:var(--soft);font-size:12px;color:var(--mute);padding:8px 16px}
+.orgh{display:flex;align-items:baseline;gap:8px;padding:11px 16px 9px;background:#f8fafc;border-top:1px solid var(--rule);font-weight:800;font-size:15px}
+.orgh a{text-decoration:none}.orgh a:hover{color:var(--blue)}
+.orgh small{font-weight:400;font-size:12px;color:var(--mute)}
+.orgh+.tr{border-top:0}
+.grp{padding:8px 16px;background:#fcfdfe;border-top:1px solid var(--rule);font-size:12px;font-weight:700;color:var(--mute)}
+.ct{display:inline-block;margin-left:6px;font-size:11px;color:var(--mute);border:1px solid var(--rule);border-radius:99px;padding:0 7px;vertical-align:1px}
+.ct.기술{color:#4338ca;border-color:#c7d2fe}.ct.경영{color:#92400e;border-color:#fde68a}
+.lk{font-size:12px;text-decoration:none;color:var(--blue);white-space:nowrap}
+.strip,.mh,.mm{display:grid;grid-template-columns:repeat(12,1fr);gap:2px}
+.mh,.mm{text-align:center}
+.mm{display:none;font-size:11px;color:var(--mute)}
+.strip i{height:14px;border-radius:3px;background:#f1f5f9}
+.strip i.w{background:var(--navy)}.strip i.n{background:var(--red)}
+.strip i.now{outline:1.5px solid var(--red);outline-offset:1px}
+.st{font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;white-space:nowrap;justify-self:start;background:var(--soft);color:var(--mute)}
+.st.on{background:#fff1f2;color:var(--red)}.st.soon{background:#eff6ff;color:var(--blue)}.st.wait{background:#fffbeb;color:var(--amber)}.st.miss{text-decoration:line-through}
+.search2{font-size:14px;border:1px solid var(--rule);background:var(--panel);border-radius:10px;padding:7px 12px;width:min(240px,100%)}
+/* 수집 현황 */
+.srcs{background:var(--panel);border-radius:18px;border:1px solid var(--rule);overflow:hidden}
+.sr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr) 128px 110px 80px 92px;gap:12px;align-items:center;padding:10px 16px;border-top:1px solid var(--rule);font-size:14px}
+.sr.h{border-top:0;background:var(--soft);font-size:12px;color:var(--mute);padding:8px 16px}
+.sr a{text-decoration:none;font-weight:700}.sr a:hover{color:var(--blue)}
+.sr .m{color:var(--mute);font-size:13px}.sr .n{text-align:right;font-variant-numeric:tabular-nums}
+.ok{font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;justify-self:start;white-space:nowrap;background:#ecfdf5;color:#047857}
+.ok.no{background:#fff1f2;color:var(--red)}
+.srcs .foot{padding:10px 16px;border-top:1px solid var(--rule);font-size:12px;color:var(--mute);background:#fcfdfe}
+.badge a{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}
+/* guide */
+.guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gbox{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:16px 18px;font-size:14px}
+.gbox h3{margin:0 0 8px;font-size:14px}
+.gbox ol,.gbox ul{margin:0;padding-left:1.2em}.gbox li{margin:5px 0}
+.gbox li span{color:var(--mute);font-size:13px}
+.refs{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.refs a{font-size:13px;text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:3px 10px}
+.src{font-size:12px;color:var(--mute);margin:12px 0 0}
+footer{background:#fff;border-top:1px solid var(--rule);padding:22px 0;font-size:12px;color:var(--mute)}
+footer b{color:var(--ink)}
+/* narrower */
+@media(max-width:1000px){.main{grid-template-columns:1fr}.side{position:static}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+.hd .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:6px;gap:8px}
+.tabs{order:3;width:100%;margin-left:0}
+.tg{margin-left:auto}
+.logo small{display:none}
+.fr2{grid-template-columns:1fr}
+.fr>b{width:100%}
+.srow{flex-direction:column}.reset{padding:8px}
+.job{padding:16px}
+.mb{grid-template-columns:5.8em minmax(0,1fr)}
+.guide{grid-template-columns:1fr}
+.sr{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.sr.h{display:none}.sr>.m,.sr>.n.c{display:none}
+.tr{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 16px 10px 34px;cursor:pointer}.tr.h{display:none}
+.tr:not(.h)::before{left:18px}
+.tr>.ws,.tr .strip{display:none}.tr.x .strip,.tr.x .mm{display:grid;grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<header class="hd"><div class="wrap">
+<a class="logo" href="#top"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 19 5"/></svg></i><span><b>지도사 인력풀</b><small>경영·기술지도사 모집 일정</small></span></a>
+<nav class="tabs" id="tabs">
+<a class="on" href="#feed">지원할 수 있는 공고 <em id="tOpen">0</em></a>
+<a href="#soon">곧 열릴 모집</a>
+<a href="#pool">인력풀 전체 <em id="tPool">0</em></a>
+<a href="#favw">관심 <em id="tFav">0</em></a>
+<a href="#guide">안내</a>
+<a href="#sources">수집 현황</a>
+<a class="off" href="#">자격증 시험 · 준비 중</a>
+</nav>
+<a class="tg" id="tgLink" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-7.9c.4-.3-.1-.5-.6-.2L6.6 13.3 1.9 11.8c-1-.3-1-1 .2-1.5L20.6 3.2c.9-.3 1.6.2 1.3 1.1z"/></svg>알림 받기</a>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+<div class="hrow"><div>
+<div class="badge"><i id="srcDot"></i><span>매일 09시 <a href="#sources" id="srcBadge">기관 사이트 자동 수집</a> · 작년 일정 기준 모집 예상</span></div>
+<h1><span>경영·기술지도사</span> 인재풀 자동 수집 포털</h1>
+<p>중기부, 테크노파크, 진흥원, 창조경제혁신센터에 흩어진 전문위원·평가위원 공고를 매일 아침 자동 수집합니다</p>
+</div><div class="upd" id="upd"></div></div>
+<div class="kpis">
+<button class="kpi" data-k="all"><div class="t">지원할 수 있는 공고<i style="background:rgba(59,130,246,.2)">📄</i></div><b id="kOpen">0</b><span id="kOpenS"></span></button>
+<button class="kpi r" data-k="week"><div class="t">7일 안에 마감<i style="background:rgba(244,63,94,.2)">⏰</i></div><b id="kWeek">0</b><span id="kWeekS"></span></button>
+<a class="kpi" href="#soon"><div class="t">다음 예상 모집 (작년 기준)<i style="background:rgba(16,185,129,.2)">📅</i></div><b id="kNext">–</b><span id="kNextS"></span></a>
+<a class="kpi" href="#pool"><div class="t">등록 인력풀<i style="background:rgba(245,158,11,.2)">🏢</i></div><b id="kPool">0</b><span id="kPoolS"></span></a>
+</div>
+<div class="fbox">
+<div class="srow"><div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="공고명, 기관, 분야 검색 (예: 평가위원, 전담PM, ESG) · 띄어쓰기 상관없음" aria-label="검색"></div>
+<button class="reset" id="reset" type="button">↺ 필터 초기화</button></div>
+<div class="frows">
+
+<div class="fr2">
+<div class="fr"><b>📍 활동지역</b><select id="reg" aria-label="내 지역"><option value="">모든 지역</option></select><small style="color:var(--mute);font-size:12px">전국 공고는 항상 보임</small></div>
+<div class="fr"><b>⏱ 모집상태</b><span class="gch" id="fSt"></span></div>
+</div>
+<div class="fr"><b>🏷 공고 종류</b><span class="gch" id="fCat"></span></div>
+</div></div>
+</div></section>
+
+<div class="wrap">
+<div class="main">
+<section id="feed">
+<div class="bar"><h2>지원할 수 있는 공고 <span class="cnt" id="fCnt">0건</span></h2>
+<select id="sort" aria-label="정렬"><option value="dd">마감 임박순</option><option value="new">최신 수집순</option><option value="fit">AI 매칭순</option></select></div>
+<div class="feed" id="jobs"></div>
+<button class="more" id="jobsMore" type="button" hidden></button>
+</section>
+<aside class="side">
+<div class="w" id="soon"><div class="wh dk">곧 열릴 모집<small>작년(2026) 날짜 기준 예상</small></div><div class="wb" id="upList"></div>
+<div class="wb" style="padding-top:0"><p class="wnote">올해는 날짜가 바뀌거나 안 열릴 수도 있습니다. 작년 날짜에서 한 달이 지나도 공고가 없으면 '올해 없음'으로 봅니다.</p><a class="wlink" href="#pool">1년 일정 전체 보기 →</a></div></div>
+<div class="w" id="waitw"><div class="wh" style="background:#fffbeb;color:#92400e">⚠ 확인 필요<small style="color:#b45309">작년엔 열렸는데 아직 공고 없음</small></div><div class="wb" id="waitList"></div></div>
+<div class="w" id="favw"><div class="wh">☆ 관심 목록<small>이 브라우저에만 저장</small></div><div class="wb" id="favList"></div></div>
+<div class="w tgbox"><div class="wh">🔔 텔레그램 알림</div><div class="wb"><p>새 모집 공고가 뜨면 바로, 마감 7일 전과 마감 당일에 한 번 더 알려 드립니다.</p><a class="tgbtn" id="tgBtn" href="#">알림방 참여하기</a></div></div>
+</aside>
+</div>
+
+<section class="sec" id="pool">
+<div class="sech pool-h"><h2>인력풀 전체</h2><span class="gch" id="gch"></span><input class="search2" id="q2" type="search" placeholder="기관·분야 검색" aria-label="인력풀 검색"></div>
+<div class="tbl" id="tbl"></div>
+</section>
+
+<section class="sec" id="sources">
+<div class="sech"><h2>수집 현황</h2><small id="srcSum"></small></div>
+<div class="srcs" id="srcs"></div>
+</section>
+
+<section class="sec" id="guide">
+<div class="sech"><h2>안내</h2></div>
+<div class="guide">
+<div class="gbox"><h3>처음이라면 이 순서로</h3><ol>
+<li><b>신용보증재단 컨설턴트, 사업정리컨설턴트</b> <span>실적 없어도 들어가기 쉬움</span></li>
+<li><b>재도전교육 강사, 대학 멘토·특강</b> <span>1단계 실적이 경력 증빙</span></li>
+<li><b>전담PM, 서민금융 자영업 컨설턴트, 창업 평가위원</b></li>
+<li><b>중진공 구조혁신, 바우처 공급기업, ISO·ESG 심사원</b></li></ol></div>
+<div class="gbox"><h3>알아둘 점</h3><ul id="memo"></ul><div class="refs" id="refs"></div></div>
+</div>
+<p class="src">2026 모집 기간은 2026년 12월 5일 세미나 자료 기준입니다. 공고는 아래 '수집 현황'의 기관 사이트에서 매일 자동 수집하며, 정확한 내용은 각 공고 원문을 확인하세요.</p>
+</section>
+</div>
+<footer><div class="wrap"><b>지도사 인력풀</b> · 경영·기술지도사 인력풀 모집 일정 · 공고 출처 기업마당·K-Startup·지원기관 게시판 · 매일 오전 9시 수집</div></footer>
+
+<div class="dim" id="dim"></div>
+<aside class="drw" id="drw" aria-hidden="true" aria-label="AI 공고 분석"><header><div id="drwHead"></div><button type="button" class="x" id="drwX" aria-label="닫기">×</button></header>
+<div class="bd" id="drwBody"></div><footer class="act"><a class="s2" id="drwOrg" href="#" hidden>기관 사이트 ↗</a><a class="p" id="drwGo" href="#">공고 원문 보기 ↗</a></footer></aside>
+<script>
+{
+const P={"title": "경영·기술지도사 인력풀 등록 일정", "note": "2026 모집은 세미나 자료(2026.12.5) 기준 참고용. 2027 공고·등록 일정은 확인되는 대로 채움.", "groups": [{"name": "소상공인", "rows": [{"org": "희망리턴패키지", "url": "https://hope.sbiz.or.kr", "field": "사업정리컨설턴트", "cert": "경영", "desc": "폐업 예정 소상공인에게 세무·신고·철거 상담. 진입 1단계로 많이 추천", "w2026": "2.09~2.19", "note": "진입 1단계", "kw": ["사업정리컨설턴트", "사업정리 컨설턴트"]}, {"field": "사업정리컨설턴트 연장", "cert": "경영", "desc": "상반기 추가·연장 모집", "w2026": "5.07~5.14"}, {"field": "재도전교육 강사", "cert": "경영", "desc": "폐업 소상공인의 재창업·취업 전환 교육 강의", "w2026": "2.23~3.04", "note": "진입 2단계", "kw": ["재도전교육 강사", "재창업교육 강사"]}, {"field": "재기사업화 전담PM", "cert": "경영", "desc": "진단 후 7개 업체 내외를 6~7개월 밀착 관리, 과제 점검·증빙 정산", "w2026": "1.20~1.30", "note": "※1", "kw": ["전담PM", "전담 PM"]}, {"field": "전담PM 추가", "cert": "경영", "desc": "연중 추가 모집", "w2026": "~11.12"}, {"field": "위기 소상공인 진단", "cert": "경영", "desc": "위기 소상공인 경영진단과 멘토링", "w2026": "8.03~11.12", "kw": ["위기 소상공인 진단", "위기소상공인"]}, {"org": "지역신용보증재단", "url": "https://www.koreg.or.kr", "field": "소상공인 컨설턴트", "cert": "경영", "desc": "재단별로 재무·세무·마케팅 등 분야 컨설턴트 모집", "w2026": "재단별", "note": "진입 1단계", "kw": ["신용보증재단 컨설턴트", "소상공인 컨설턴트"], "region": "지역별"}, {"org": "서민금융진흥원", "url": "https://www.kinfa.or.kr", "field": "자영업 컨설턴트", "cert": "경영", "desc": "자영업자 현장 진단 2~3회, 2016~2025 누적 4만 건", "w2026": "2.19~2.26", "note": "진입 3단계", "kw": ["자영업 컨설턴트", "자영업컨설팅"]}, {"org": "신사업창업사관학교", "url": "https://newbiz.sbiz.or.kr", "field": "강사·멘토", "cert": "경영", "desc": "신사업창업사관학교 교육 강사, 1:1 멘토링, 오디션 심사", "kw": ["신사업창업사관학교"]}, {"org": "소진공 상권활성화", "url": "https://www.semas.or.kr", "field": "상권 육성 사업", "cert": "경영", "desc": "상권 육성·로컬 상권 지원사업 참여", "note": "2026 확대", "kw": ["상권 활성화 전문가", "상권관리"]}]}, {"name": "중소기업", "rows": [{"org": "중진공", "url": "https://www.kosmes.or.kr", "field": "구조혁신 컨설턴트", "cert": "경영", "desc": "구조혁신지원사업 690개사 컨설팅, 경력·전문분야 공개 후 기업과 매칭", "w2026": "5.14~5.27", "note": "신규 B등급", "kw": ["구조혁신", "중진공 컨설턴트"]}, {"field": "진단·ESG·재기", "cert": "공통", "desc": "챌린지진단, ESG 진단(공급망 실사 대응), 점프업·재기 컨설팅", "kw": ["챌린지진단", "재기 컨설팅"]}, {"org": "혁신바우처", "url": "https://www.mssmiv.com", "field": "공급기업", "cert": "공통", "desc": "컨설팅·기술지원·마케팅 분야 공급기업 등록 후 수요기업과 매칭", "w2026": "3.20~4.03", "kw": ["혁신바우처 공급기업", "바우처 공급기업"]}, {"org": "수출바우처", "url": "https://www.exportvoucher.com", "field": "수행기관", "cert": "경영", "desc": "수행기관으로 등록하면 수요기업이 서비스를 골라 신청", "kw": ["수출바우처 수행기관"]}, {"org": "스마트공장", "url": "https://www.smart-factory.kr", "field": "AI·DX 진단", "cert": "기술", "desc": "공급기업(SI) 중심, 경영지도사는 AI·디지털 전환 진단·로드맵 포지션", "kw": ["스마트공장 공급기업", "스마트공장 전문가", "스마트제조 전문가"]}, {"org": "경북경제진흥원", "url": "https://www.gepa.kr", "field": "해외개척·심사", "cert": "경영", "desc": "해외시장개척단 운영 용역 심사, 인증 컨설팅", "w2026": "2.2~12.31", "note": "지역별 확인", "region": "경북"}, {"org": "중기부 비즈니스지원단", "url": "https://www.bizinfo.go.kr", "field": "현장클리닉 전문가", "cert": "공통", "desc": "지방중소벤처기업청 소속, 기업을 직접 찾아가 경영·기술 애로를 해결 (2025 사례: 의성 2개 업체 6회)", "kw": ["비즈니스지원단", "비즈니스 지원단", "현장클리닉"], "region": "지역별"}, {"field": "상담 전문위원", "cert": "공통", "desc": "비즈니스지원단 상담·자문 전문위원 (경영지도사 등 자격 보유자)", "kw": ["비즈니스지원단 전문위원", "상담 전문위원"]}]}, {"name": "창업", "rows": [{"org": "모두의 창업", "url": "https://www.modoo.or.kr", "field": "멘토 (운영기관 소속)", "cert": "공통", "desc": "운영기관(멘토기관) 119곳 소속 멘토로 아이디어 심사·창업 보육. 멘토는 최대 2곳", "note": "운영기관 119곳, 멘토는 최대 2곳. 2027 예산 4,411억", "kw": ["모두의 창업 멘토", "모두의창업 멘토", "모두의 창업 운영기관", "모두의창업 운영기관", "멘토기관"]}, {"org": "청년창업사관학교", "url": "https://start.kosmes.or.kr", "field": "평가위원·코칭", "cert": "공통", "desc": "입교 후 단계별 평가(중간·성공평가), 교육·코칭·특강", "kw": ["청년창업사관학교 평가위원", "청년창업사관학교 코치"]}, {"org": "K-Startup", "url": "https://www.k-startup.go.kr", "field": "평가위원 (신산업·시장전문가 예비위원)", "cert": "공통", "desc": "창업진흥원 창업지원사업 평가·심의 위원 후보단 등록. 자격에 경영·기술지도사 포함. K-Startup 로그인 → 사업신청관리 → 예비위원신청", "note": "등록 자격은 12.31까지, 다음 해 활동하려면 매년 재신청", "kw": ["창업 평가위원", "평가위원 모집", "예비위원", "시장전문가"], "w2026": "11.05~12.11", "u2026": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179698"}, {"field": "교육전담 운영사", "cert": "경영", "desc": "창업성공패키지 교육전담 운영사 (법인·기관 단위)", "w2026": "4.6~4.15", "note": "기관 단위", "kw": ["교육전담 운영사", "교육전담운영사"]}, {"field": "지역특화 운영사", "cert": "경영", "desc": "지역특화 운영사 (법인·기관 단위)", "w2026": "1.28~2.06", "note": "기관 단위", "kw": ["지역특화 운영사"]}]}, {"name": "ESG · ISO", "rows": [{"org": "협력재단", "url": "https://www.win-win.or.kr", "field": "자율형 ESG", "cert": "공통", "desc": "대·중소 자율형 ESG 지원사업", "w2026": "2.26~3.26", "kw": ["자율형 ESG"]}, {"org": "경기경제과학진흥원", "url": "https://www.gbsa.or.kr", "field": "ESG 컨설팅", "cert": "공통", "desc": "경기도 중소기업 ESG 경영 컨설팅", "w2026": "4.13~5.7", "kw": ["ESG 경영 컨설팅", "ESG 컨설팅"], "region": "경기"}, {"org": "한국환경공단", "url": "https://www.keco.or.kr", "field": "중소기업 ESG", "cert": "공통", "desc": "한국환경공단 중소기업 ESG 지원", "w2026": "7.15~7.30", "kw": ["중소기업 ESG"]}, {"org": "한국표준협회", "url": "https://www.ksa.or.kr", "field": "ISO 심사원 교육", "cert": "공통", "desc": "ISO 심사원 일반과정 5일·35시간", "note": "※2"}, {"org": "한국인정지원센터", "url": "https://www.kab.or.kr", "field": "심사원 등록", "cert": "공통", "desc": "심사원(보) 등록 후 심사 참관으로 심사원 승급", "note": "※2"}]}, {"name": "지역 기관", "rows": [{"org": "대구테크노파크", "url": "https://www.ttp.org", "region": "대구", "field": "전문가 풀 (평가·자문)", "cert": "공통", "desc": "대구 지역 기업지원사업 평가위원·자문위원·컨설턴트 등 전문가 풀 등록", "kw": ["대구테크노파크 전문가", "대구테크노파크 평가위원", "대구테크노파크 자문위원", "대구TP 전문가"]}, {"org": "경북테크노파크", "url": "https://www.gbtp.or.kr", "region": "경북", "field": "전문가 풀 (평가·자문)", "cert": "공통", "desc": "경북 지역 기업지원사업 평가위원·자문위원·컨설턴트 등 전문가 풀 등록", "kw": ["경북테크노파크 전문가", "경북테크노파크 평가위원", "경북테크노파크 자문위원", "경북TP 전문가"]}, {"org": "전국 테크노파크", "url": "https://www.technopark.kr", "region": "지역별", "field": "지역 TP 전문가 풀", "cert": "공통", "desc": "시·도마다 있는 테크노파크(전국 19곳)가 각자 전문가 풀·평가위원을 모집. 내 지역 TP 공지사항 확인", "kw": ["테크노파크 전문가", "테크노파크 평가위원", "테크노파크 자문위원"]}, {"org": "창조경제혁신센터", "url": "https://ccei.creativekorea.or.kr", "region": "지역별", "field": "멘토·전문위원", "cert": "공통", "desc": "시·도별 창조경제혁신센터의 창업 멘토·전문위원·평가위원 모집", "kw": ["창조경제혁신센터 멘토", "창조경제혁신센터 전문위원", "창조경제혁신센터 평가위원"]}]}, {"name": "기타", "rows": [{"org": "신용보증기금", "url": "https://www.kodit.co.kr", "field": "성공드림컨설팅", "cert": "경영", "desc": "신용보증기금 보증기업 대상 컨설팅", "kw": ["성공드림컨설팅"]}, {"org": "임업진흥원", "url": "https://www.kofpi.or.kr", "field": "산촌 평가·심사", "cert": "공통", "desc": "산촌활성화 임팩트데이 평가, 창업 아이디어 경진대회 심사"}, {"org": "장애인기업센터", "url": "https://www.debc.or.kr", "field": "창업 컨설팅", "cert": "경영", "desc": "장애인 창업 컨설팅 (2025 3팀 9회 사례)"}, {"org": "시·군 농업기술센터", "field": "청년농 경영진단", "cert": "경영", "desc": "농업기술센터 청년농업인 경영진단 컨설팅", "region": "지역별"}]}], "memo": ["※1 전담PM: e나라도움 「공공·민간 보조사업자 과정」 이수 필수, 전년 평가 C등급은 접수 불가", "※2 ISO 심사원 경로: KSA 교육(5일·35시간) → 필기 → 심사원(보) 등록 → 심사 참관 → 인증기관 계약. 경영지도사 +1 자격"], "refs": [{"name": "기업마당", "url": "https://www.bizinfo.go.kr", "desc": "지원사업 공고 통합 검색 (모집 공고 자동 수집 대상)", "use": "공고 일정 확인"}, {"name": "전략기술로드맵", "url": "https://smroadmap.smtech.go.kr", "desc": "13개 분야 유망 품목·기술", "use": "R&D 기획·사업계획서"}, {"name": "e나라도움", "url": "https://www.gosims.go.kr", "desc": "보조금 집행·정산, 교육", "use": "PM 필수 교육"}, {"name": "소상공인365", "url": "https://bigdata.sbiz.or.kr", "desc": "상권·업종 통계", "use": "소상공인 진단"}, {"name": "KOSIS", "url": "https://kosis.kr", "desc": "국가 통계", "use": "산업 자료"}]};
+const F=[{"id": "GB_1657627", "src": "경상북도", "title": "「정책금융 및 프로젝트 파이낸싱 구미 반도체 팹 구축 사업화 방안 용역」 제안서 평가위원회 예비평가위원 모집 공고", "agency": "경상북도 경제혁신추진단", "region": "경북", "link": "https://www.gb.go.kr/page/10109/67.do?importUrl=%2Fboard%2Fview.do&boardMngNo=71&boardNo=1657627&pageDtlOrdrNo=1", "reg": "2026-12-01", "period": "2026-12-02 ~ 2026-12-08", "start": "2026-12-02", "end": "2026-12-08", "row": "2-2", "org": "K-Startup", "field": "평가위원 (신산업·시장전문가 예비위원)", "first_seen": "2026-12-06", "sent": ["D-7"], "ai": {"summary": ["경상북도가 구미 반도체 팹 구축 사업화 방안 용역의 제안서 예비평가위원을 모집합니다.", "반도체·전자산업, 정책금융·PF·기업경영·재무타당성 분야 전문가가 대상입니다.", "2026.12.2~12.8 18:00까지 이메일로 접수하며, 평가는 12월 하반기 경북도청에서 진행됩니다."], "target": "용역 제안서 평가위원(예비평가위원 후보자)", "consultant": true, "qual": "반도체 및 전자산업(생산시설, 산업정책, 생태계 구축 등), 금융(정책금융, 기업금융, PF, 민간투자, 기업경영, 재무타당성 등) 관련 분야 전문가. 세부 자격은 첨부 공고문 확인", "method": "이메일(ssy5922@korea.kr)", "docs": ["신청서", "서약서", "보안각서", "개인정보 제공 동의서", "증빙자료"], "fit_mgmt": 70, "fit_tech": 55, "start": "2026-12-02", "end": "2026-12-08"}, "ai_at": "2026-12-06"}, {"id": "DAEGU_47516", "src": "대구광역시", "title": "제안서 평가위원회 평가위원 모집 공고(2027년 대구 지역 공공도서관 협력서비스 운영 용역)", "agency": "대구광역시 대구도서관 도서관정책과", "region": "대구", "link": "https://www.daegu.go.kr/index.do?menu_id=00940170&menu_link=/front/daeguSidoGosi/daeguSidoGosiView.do&sno=47516&gosi_gbn=A", "reg": "2026-12-03", "period": "2026-12-03 ~ 2026-12-09", "start": "2026-12-03", "end": "2026-12-09", "row": "2-2", "org": "K-Startup", "field": "평가위원 (신산업·시장전문가 예비위원)", "first_seen": "2026-12-06", "sent": ["D-7"], "ai": {"summary": ["대구도서관이 공공도서관 협력서비스 운영 용역 제안서 평가위원 후보를 모집합니다.", "도서관 운영·정보화 등 도서관 분야 전문가 24명 정도를 뽑습니다.", "접수는 2026년 12월 9일 17시까지이며, 우편 등기는 18시까지입니다."], "target": "제안서 평가위원회 평가위원(후보자) - 도서관 분야 전문가", "consultant": true, "qual": "도서관 운영, 도서관 정보화 등 도서관 분야 전문가. 세부 자격은 첨부 공고문 확인", "method": "공문(비공개), 이메일(leekw0518@korea.kr), 우편(등기), 방문접수", "docs": ["등록신청서", "보안각서", "개인정보 수집·이용 동의서", "증빙서류(재직증명서, 자격증사본, 경력증명서 등)"], "fit_mgmt": 20, "fit_tech": 15, "start": "2026-12-03", "end": "2026-12-09"}, "ai_at": "2026-12-06"}, {"id": "PBLN_000000000128270", "src": "기업마당", "title": "2026년 4차 전력정보화 및 정책지원사업(재생에너지 분야) 과제 공고(수행기관 재선정)", "link": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128270", "reg": "2026-12-04", "period": "2026-12-03 ~ 2026-12-09", "start": "2026-12-03", "end": "2026-12-09", "row": "", "org": "", "field": "", "first_seen": "2026-12-06", "sent": ["D-5"], "region": "전국", "agency": "기후에너지환경부", "ai": {"summary": ["2026년 전력정보화 및 정책지원사업(재생에너지 분야) 과제의 수행기관을 재선정합니다.", "과제는 고내구성·친환경 모듈 보급 확대를 위한 탄소배출 등급 체계 개선 연구입니다.", "신청기간은 2026.12.03~12.09이며 범부처통합연구지원시스템으로 접수합니다."], "target": "연구개발 과제 수행기관(주관·공동연구개발기관)", "consultant": false, "qual": "「국가연구개발혁신법」 및 시행령에서 정한 기관, 또는 「에너지기술개발사업 공통 운영요령」 제2조 해당 기관. 법령 검토 관련 과제는 「변호사법」에 따른 전문 기관도 참여 가능. 기업인 경우 접수마감일('26.12.10.) 기준 법인사업자 또는 동등 이상 자격 보유. 우대 사항은 본문에 없음 · 첨부 공고문 확인", "method": "온라인 접수 (범부처통합연구지원시스템)", "docs": ["신청서식(연구개발계획서 등 신청서류 양식)"], "fit_mgmt": 12, "fit_tech": 25}, "ai_at": "2026-12-06"}, {"id": "KS_179698", "src": "K-Startup", "title": "신산업 분야 및 시장전문가 예비위원단 공개모집", "agency": "창업진흥원", "region": "전국", "link": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179698", "reg": "2026-11-04", "period": "2026-11-05 ~ 2026-12-11", "start": "2026-11-05", "end": "2026-12-11", "explicit": true, "row": "2-2", "org": "K-Startup", "field": "평가위원 (신산업·시장전문가 예비위원)", "first_seen": "2026-12-06", "sent": ["D-7"], "ai": {"summary": ["창업진흥원이 신산업 분야 및 시장전문가 예비위원단을 공개모집합니다.", "선정 시 창업지원사업 평가와 심의·의결 활동을 수행합니다.", "경영지도사·기술지도사가 자격 기준에 명시되어 있습니다."], "target": "창업지원사업 평가·심의 예비위원(신산업 분야 및 시장전문가)", "consultant": true, "qual": "아래 기준 중 하나 이상 충족하고 신산업 분야 또는 시장전문가 경력을 보유한 자. 조교수 이상 대학 교수, 박사학위자, 석사+5년 또는 학사+7년 경력자, 5급 이상 공무원 경력자, 기술사·변리사·기술지도사·경영지도사·공인회계사·세무사·변호사·노무사 등, 10년 이상 실무 또는 5년 이상 연구개발 경력자. 제외: 법 제63조제1항에 따른 참여제한자, 현직 중소벤처기업부 및 전문기관 임직원.", "method": "온라인 접수 (2026.11.05 10:00 ~ 2026.12.11 18:00)", "docs": ["증명사진", "본인 개인명의 통장사본(사업자통장 불가)", "자격 증빙자료(경력기술서, 경력·재직증명서, 건강보험자격득실확인서, 사업자등록증, 법인 등기부등본, 학위증명서, 자격증, 전문가등록증 등)", "재직증명서(공고일 기준 3개월 이내 발급, 필수)"], "fit_mgmt": 85, "fit_tech": 85}, "ai_at": "2026-12-06"}, {"id": "PBLN_000000000128229", "src": "기업마당", "title": "[부산] 2026년 의료ㆍ헬스케어 스타트업 인큐베이터 조성사업 기술닥터(전문가컨설팅) 프로그램 참여 기업 모집 재공고", "link": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128229", "reg": "2026-12-02", "period": "2026-11-30 ~ 2026-12-11", "start": "2026-11-30", "end": "2026-12-11", "row": "", "org": "", "field": "", "first_seen": "2026-12-06", "sent": ["D-5"], "region": "부산", "agency": "부산광역시", "ai": {"summary": ["부산 의료·헬스케어 분야 중소기업의 기술닥터(전문가컨설팅) 참여 기업 모집 재공고입니다.", "기술적 애로 해소를 위한 컨설팅(자문) 비용을 기업당 최대 150만원 지원합니다.", "2026.11.30~12.11 이메일로 접수합니다."], "target": "참여 기업 (부산 소재 의료·헬스케어 분야 업력 10년 이내 중소기업)", "consultant": false, "qual": "부산 소재 업력 10년 이내 중소기업. 의료·헬스케어 전후방 연관 분야(의료기기, 의약품, 진단·검사, 디지털 헬스케어, 의료 AI·데이터, 관련 소재·부품·소프트웨어 등). 우대 사항은 본문에 없음 · 첨부 공고문 확인", "method": "이메일 접수 (pnuhlhj0203@naver.com)", "docs": ["기술닥터 프로그램 지원신청서 등 제출서식(재공고)"], "fit_mgmt": 10, "fit_tech": 10}, "ai_at": "2026-12-06"}, {"id": "DIP_8893", "src": "대구디지털혁신진흥원", "title": "디지털 AI분야 전문강사 공개모집 공고", "agency": "대구디지털혁신진흥원", "region": "대구", "link": "https://www.dip.or.kr/home/notice/businessbbs/boardRead.ubs?fboardcd=business&fboardnum=8893", "reg": "2026-02-23", "period": "2026-02-23 ~ 2026-12-31", "start": "2026-02-23", "end": "2026-12-31", "row": "", "org": "", "field": "", "first_seen": "2026-12-06", "sent": [], "ai": {"summary": ["대구디지털혁신진흥원이 디지털·AI 교육과정 외부 전문강사 POOL을 모집합니다.", "1차 마감은 2026년 3월 13일이며, 이후 매월 추가 접수합니다.", "교육대상은 직업계고 재학생, 대학생·취업준비생, 재직자입니다."], "target": "디지털·AI 분야 전문강사 인력풀", "consultant": true, "qual": "본문에 없음 · 첨부 공고문 확인", "method": "이메일 접수 (kim64@dip.or.kr)", "docs": ["디지털AI 전문강사 공개모집 제출서류(양식)"], "fit_mgmt": 35, "fit_tech": 60, "start": "2026-02-23", "end": "2026-12-31"}, "ai_at": "2026-12-06"}, {"id": "KS_176978", "src": "K-Startup", "title": "2026년 『창창 창업 멘토단 운영사업』 참여 창업가 모집(상시멘토링 모집) 공고", "agency": "(재)창원산업진흥원", "region": "전국", "link": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176978", "reg": "2026-03-31", "period": "2026-03-18 ~ 2026-12-31", "start": "2026-03-18", "end": "2026-12-31", "explicit": false, "row": "", "org": "", "field": "", "first_seen": "2026-12-06", "sent": [], "ai": {"summary": ["창원산업진흥원이 창창 창업 멘토단 상시멘토링 참여 창업가를 모집합니다.", "분야별 멘토와 실시간 매칭해 창업 애로사항을 해결합니다.", "예산 소진 시까지 선착순이며, 접수는 2026.12.31까지입니다."], "target": "창원 관내 예비창업자 및 7년 이내 일반·기술 창업자 (멘티)", "consultant": false, "qual": "창원 관내 예비 또는 7년 이내 일반·기술 창업자. 우대 사항은 본문에 없음 · 첨부 공고문 확인", "method": "방문 접수(창원산업진흥원 창업인재양성팀) 또는 이메일 접수(kym7513@cwip.or.kr)", "docs": ["멘토링 신청서", "사업자등록증(해당 시)"], "fit_mgmt": 3, "fit_tech": 3}, "ai_at": "2026-12-06"}, {"id": "KMTCA_160812", "src": "한국경영기술지도사회", "title": "[한국중소벤처기업유통원] '26년 직접생산확인제도 실태조사원 추가 모집 공고", "agency": "한국중소벤처기업유통원", "region": "전국", "link": "https://www.kmtca.or.kr/?p=23&mode=view&idx=160812", "reg": "2026-11-11", "period": "", "start": "", "end": "", "row": "", "org": "", "field": "", "first_seen": "2026-12-06", "sent": [], "ai": {"summary": ["한국중소벤처기업유통원이 2026년 직접생산확인제도 실태조사원을 추가 모집합니다.", "협회(KMTCA, 한국경영기술지도사회) 게시판에 컨설팅사업팀이 게시한 공고입니다.", "세부 자격·일정은 첨부 공고문과 신청 매뉴얼을 확인해야 합니다."], "target": "직접생산확인 실태조사원(개인 전문가)", "consultant": true, "qual": "본문에 없음 · 첨부 공고문 확인", "method": "원문 확인 (첨부 신청 매뉴얼 참고)", "docs": ["(붙임1) 26년 직접생산 실태조사원 추가 모집 공고문.pdf", "(붙임3) 26년 직접생산 실태조사원 추가 모집 신청 매뉴얼.pdf"], "fit_mgmt": 75, "fit_tech": 80, "start": "", "end": ""}, "ai_at": "2026-12-06"}, {"id": "KMTCA_160886", "src": "한국경영기술지도사회", "title": "[모집] 성남시 임기제공무원(건설업 등록기준 조사요원) 임용시험 시행 공고", "agency": "한국경영기술지도사회", "region": "전국", "link": "https://www.kmtca.or.kr/?p=23&mode=view&idx=160886", "reg": "2026-11-13", "period": "", "start": "", "end": "", "row": "", "org": "", "field": "", "first_seen": "2026-12-06", "sent": [], "ai": {"summary": ["성남시가 임기제공무원(건설업 등록기준 조사요원) 임용시험을 시행합니다.", "2026년도 제14회 및 제6·7·11회(재공고) 시험입니다.", "세부 자격·일정은 첨부 시행계획 공고문과 직무기술서를 확인해야 합니다."], "target": "성남시 임기제공무원(건설업 등록기준 조사요원) 응시자", "consultant": false, "qual": "본문에 없음 · 첨부 공고문 확인", "method": "원문 확인", "docs": ["응시원서 등 제출서류 서식(붙임2)"], "fit_mgmt": 5, "fit_tech": 10, "start": "", "end": ""}, "ai_at": "2026-12-06"}, {"id": "KMTCA_160944", "src": "한국경영기술지도사회", "title": "[모집] 한국환경산업기술원 K-Green 해외진출 비즈니스 솔루션 상담 전문가 모집 공고", "agency": "한국경영기술지도사회", "region": "전국", "link": "https://www.kmtca.or.kr/?p=23&mode=view&idx=160944", "reg": "2026-11-17", "period": "", "start": "", "end": "", "row": "", "org": "", "field": "", "first_seen": "2026-12-06", "sent": [], "ai": {"summary": ["한국환경산업기술원이 K-Green 해외진출 비즈니스 솔루션 상담 전문가를 모집합니다.", "환경기업 해외진출 관련 상담 전문가 인력 모집 공고입니다.", "세부 자격·일정은 첨부 공고문과 지원양식을 확인해야 합니다."], "target": "K-Green 해외진출 비즈니스 솔루션 상담 전문가", "consultant": true, "qual": "본문에 없음 · 첨부 공고문 확인", "method": "원문 확인", "docs": ["지원양식(붙임 2)"], "fit_mgmt": 75, "fit_tech": 65, "start": "", "end": ""}, "ai_at": "2026-12-06"}, {"id": "GEPA_1011", "src": "경북경제진흥원", "title": "2027년 제안서 평가위원회 통합 심사위원 풀 구성 모집 공고", "agency": "경북경제진흥원", "region": "경북", "link": "https://www.gepa.kr/?page_id=51&vid=1011", "reg": "2026-11-30", "period": "", "start": "", "end": "", "row": "", "org": "", "field": "", "first_seen": "2026-12-06", "sent": [], "ai": {"summary": ["경상북도경제진흥원이 2027년 제안서 평가위원회 통합 심사위원 풀을 모집합니다.", "세부 자격·기간·방법은 본문에 없고 첨부 공고문에 있습니다.", "신청서식(hwp)이 첨부되어 있습니다."], "target": "제안서 평가위원회 통합 심사위원 풀(평가위원)", "consultant": true, "qual": "본문에 없음 · 첨부 공고문 확인", "method": "원문 확인", "docs": ["신청서식(2027년 제안서 평가위원회 통합 심사위원 풀 구성 모집 공고 신청서식.hwp)"], "fit_mgmt": 75, "fit_tech": 65, "start": "", "end": ""}, "ai_at": "2026-12-06"}, {"id": "GB_1657571", "src": "경상북도", "title": "「2027년 통신장비 통합유지관리 용역」제안서 평가위원회 예비평가위원 모집 공고", "agency": "경상북도 정보통신담당관", "region": "경북", "link": "https://www.gb.go.kr/page/10109/67.do?importUrl=%2Fboard%2Fview.do&boardMngNo=71&boardNo=1657571&pageDtlOrdrNo=1", "reg": "2026-11-30", "period": "", "start": "", "end": "", "row": "2-2", "org": "K-Startup", "field": "평가위원 (신산업·시장전문가 예비위원)", "first_seen": "2026-12-06", "sent": [], "ai": {"summary": ["경상북도가 2027년 통신장비 통합유지관리 용역 제안서 평가위원 후보를 모집합니다.", "정보통신분야(통신기술, 컴퓨터공학, 방송음향, 영상처리 등) 전문가가 대상입니다.", "평가는 2026.12.15.(월) 14:00 경북도청 209호에서 열리며, 입찰참가자 추첨으로 위원을 선정합니다."], "target": "제안서 평가위원(예비평가위원) 후보자", "consultant": true, "qual": "정보통신분야(통신기술, 컴퓨터공학, 방송음향, 영상처리 등) 관련 분야 전문가. 세부 자격은 본문에 없음 · 첨부 공고문 확인", "method": "이메일(nightflight8@korea.kr) 및 방문접수", "docs": ["신청서", "서약서", "보안각서", "개인정보 제공 동의서", "증빙자료"], "fit_mgmt": 15, "fit_tech": 55, "start": "2026-11-30", "end": ""}, "ai_at": "2026-12-06"}, {"id": "DAEGU_47532", "src": "대구광역시", "title": "건설공사 안전점검 수행기관 등록명부 공개", "agency": "대구광역시 시설안전관리사업소 시설안전과", "region": "대구", "link": "https://www.daegu.go.kr/index.do?menu_id=00940170&menu_link=/front/daeguSidoGosi/daeguSidoGosiView.do&sno=47532&gosi_gbn=A", "reg": "2026-12-04", "period": "", "start": "", "end": "", "row": "", "org": "", "field": "", "first_seen": "2026-12-06", "sent": [], "ai": {"summary": ["대구시 시설안전관리사업소가 건설공사 안전점검 수행기관 등록명부를 공개합니다.", "건설기술 진흥법 제62조 등에 따른 모집 결과 공개입니다.", "신규 접수 공고가 아니며 명부는 첨부 PDF로 확인합니다."], "target": "건설공사 안전점검 수행기관 (등록 결과 공개)", "consultant": false, "qual": "본문에 없음 · 첨부 공고문 확인", "method": "원문 확인", "docs": [], "fit_mgmt": 3, "fit_tech": 10, "start": "", "end": ""}, "ai_at": "2026-12-06"}, {"id": "GB_1657786", "src": "경상북도", "title": "「2027년 정보통신설비 통합유지관리 용역」제안서 평가위원회 평가위원(후보자) 모집 공고", "agency": "경상북도 환동해지역본부 총괄운영관", "region": "경북", "link": "https://www.gb.go.kr/page/10109/67.do?importUrl=%2Fboard%2Fview.do&boardMngNo=71&boardNo=1657786&pageDtlOrdrNo=1", "reg": "2026-12-04", "period": "", "start": "", "end": "", "row": "", "org": "", "field": "", "first_seen": "2026-12-06", "sent": [], "ai": {"summary": ["경상북도가 2027년 정보통신설비 통합유지관리 용역 제안서 평가위원 후보자를 모집합니다.", "정보통신분야 전문가 24명을 모집하고, 추첨으로 8명을 선정합니다.", "평가는 2026.12.21.(월) 15:00 경상북도 동부청사에서 진행됩니다."], "target": "제안서 평가위원(후보자) - 정보통신분야 전문가", "consultant": true, "qual": "정보통신분야(통신기술, 컴퓨터공학, 방송음향, 영상처리 등) 관련 분야 전문가. 세부 자격은 본문에 없음 · 첨부 공고문 확인", "method": "이메일(johnny@korea.kr) 송부", "docs": ["신청서", "서약서", "보안각서", "개인정보 제공 동의서", "증빙자료"], "fit_mgmt": 10, "fit_tech": 55, "start": "2026-12-04", "end": ""}, "ai_at": "2026-12-06"}];
+const BUILT="2026-12-06 22:23";
+const TG="";
+const SRC=[{"name": "기업마당", "what": "지원사업 공고 최근 150건", "url": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/list.do", "at": "2026-12-06 22:16", "ok": true, "n": 150, "new": 0, "last_ok": "2026-12-06 22:16"}, {"name": "K-Startup", "what": "모집중 · 멘토링·컨설팅·교육", "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?page=1&schM=list&pbancClssCd=PBC010&suptBizClsfcCdList=SUPPORT_BIZ_TYPE_009", "at": "2026-12-06 22:16", "ok": true, "n": 16, "new": 0, "last_ok": "2026-12-06 22:16"}, {"name": "한국경영기술지도사회", "what": "컨설팅 공지", "url": "https://www.kmtca.or.kr/?p=23", "at": "2026-12-06 22:16", "ok": true, "n": 10, "new": 0, "last_ok": "2026-12-06 22:16"}, {"name": "창조경제혁신센터", "what": "전국 17곳 공지", "url": "https://ccei.creativekorea.or.kr/daegu/custom/notice_list.do", "at": "2026-12-06 22:16", "ok": true, "n": 40, "new": 0, "last_ok": "2026-12-06 22:16"}, {"name": "경북경제진흥원", "what": "공지사항", "url": "https://www.gepa.kr/?page_id=51", "at": "2026-12-06 22:16", "ok": true, "n": 10, "new": 0, "last_ok": "2026-12-06 22:16"}, {"name": "대구디지털혁신진흥원", "what": "사업공고", "url": "https://www.dip.or.kr/home/notice/businessbbs/boardList.ubs?fboardcd=business", "at": "2026-12-06 22:16", "ok": true, "n": 10, "new": 0, "last_ok": "2026-12-06 22:16"}, {"name": "대구테크노파크", "what": "사업공고", "url": "https://www.ttp.org/bbs/BoardControll.do?bbsId=BBSMSTR_000000000003", "at": "2026-12-06 22:16", "ok": true, "n": 10, "new": 0, "last_ok": "2026-12-06 22:16"}, {"name": "대구광역시", "what": "고시공고 (평가위원·위원회)", "url": "https://www.daegu.go.kr/index.do?menu_id=00940170", "at": "2026-12-06 22:16", "ok": false, "n": 0, "err": "사이트 접속 안 됨", "new": 0, "last_ok": "2026-12-06 21:51"}, {"name": "경상북도", "what": "고시공고 (평가위원·위원회)", "url": "https://www.gb.go.kr/page/10109/67.do", "at": "2026-12-06 22:16", "ok": true, "n": 30, "new": 0, "last_ok": "2026-12-06 22:16"}, {"name": "경북광역자활센터", "what": "공지사항 (PC 예약 수집)", "url": "https://gbssc.or.kr/notice/", "at": "2026-12-06 22:16", "ok": true, "n": 15, "new": 0, "last_ok": "2026-12-06 22:16"}];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const T0=new Date();T0.setHours(0,0,0,0);
+const ymd=t=>{const m=(t||'').match(/(\d{4})-(\d\d)-(\d\d)/);return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const days=d=>Math.round((d-T0)/864e5);
+const kd=d=>`${d.getMonth()+1}월 ${d.getDate()}일`;
+const md2=d=>`${d.getMonth()+1}.${d.getDate()}`;
+const wd=d=>'일월화수목금토'[d.getDay()];
+const nos=s=>String(s||'').replace(/\s+/g,'').toLowerCase();
+const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
+const load=(k,d)=>{try{return localStorage.getItem(k)??d}catch(_){return d}};
+
+// pool rows with their agency carried down
+const rows=[];P.groups.forEach((g,gi)=>{let org=null;g.rows.forEach((r,ri)=>{if(r.org)org={name:r.org,url:r.url||'',region:r.region||'',group:g.name};rows.push({...r,key:gi+'-'+ri,org,group:g.name})})});
+const rowOf={};rows.forEach(r=>rowOf[r.key]=r);
+// notices a 지도사 can't apply to (AI said consultant: false, not matched to a pool row) are not shown
+const canApply=x=>x.row||x.explicit||!x.ai||x.ai.consultant;
+const LA=F.filter(canApply).map(x=>{const e=ymd(x.end);return{...x,dd:e?days(e):null,e}}).filter(x=>x.dd===null||x.dd>=0);
+const byRow={};F.forEach(x=>{if(x.row)(byRow[x.row]=byRow[x.row]||[]).push(x)});
+const liveOf=r=>LA.filter(x=>x.row===r.key&&!x.pool);
+
+// filters remembered in this browser
+const RG=['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주'];
+let myReg=load('region',''),myCert='',fst='all',cat='all',kw='',sort='dd';
+// 공고 종류: read from the title, AI 모집 대상 and the pool-table field; CATS order = priority
+const CATS=[['eval','평가·심사위원',/평가위원|심사위원|심의위원|예비위원|점검위원|평가단|심사원|심사|평가·/],
+['rnd','R&D',/R&D|R＆D|연구개발|기술개발|연구과제/],
+['cons','컨설턴트·전문위원',/컨설턴트|컨설팅|전문위원|전문가|진단|상담|조사원|클리닉/],
+['mentor','멘토·코치',/멘토|코치|코칭/],
+['pm','PM',/PM|프로젝트 ?매니저/],
+['lect','강사',/강사|교육/],
+['org','공급·수행기관',/공급기업|수행기관|운영기관|운영사|전문기관/],
+['adv','자문·위원회',/자문|위원회 위원|위원 (공개)?모집|위원 위촉/]];
+const catText=x=>x.title+' '+(x.ai?x.ai.target:'')+' '+(rowOf[x.row]?rowOf[x.row].field:'');
+// one 종류 per notice (no notice shows under two buttons): the first match in CATS order wins
+// priority: specific roles first, the broad 컨설턴트·전문가 words and 자문 last (교육전담 운영사 -> 공급·수행기관, not 강사)
+const PRIO=['eval','rnd','pm','mentor','org','lect','cons','adv'];
+const catsOf=x=>{const t=catText(x),k=PRIO.find(k=>CATS.find(c=>c[0]===k)[2].test(t));return[k||'etc']};
+let fav=[];try{fav=JSON.parse(load('fav','[]'))}catch(_){}
+const isFav=id=>fav.includes(id);
+const rid=r=>'r:'+r.org.name+'|'+r.field;
+const inReg=rg=>!myReg||!rg||rg==='전국'||rg==='지역별'||rg===myReg||(rg==='전남광주'&&(myReg==='전남'||myReg==='광주'));
+const inCert=r=>!myCert||!r||!r.cert||r.cert==='공통'||r.cert===myCert;
+const isNew=x=>{const f=ymd(x.first_seen);return f&&days(f)>=-2};
+
+// expected openings from last year's (2026) windows
+// soon = expected later, wait = last year's opening passed with no notice yet, miss = a month past that (treated as not held), open = inside last year's window now
+const span=t=>{const m=(t||'').match(/(\d{1,2})\.(\d{1,2})\s*~\s*(\d{1,2})\.(\d{1,2})/);return m?[+m[1],+m[2],+m[3],+m[4]]:null};
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const seen=F.map(x=>ymd(x.first_seen)).filter(Boolean);
+const START=seen.length?new Date(Math.min(...seen)):T0;
+const pred={};
+rows.forEach(r=>{const s=span(r.w2026);if(!s||r.stop)return;
+const at=y=>({d:new Date(y,s[0]-1,s[1]),e:new Date(y,s[2]-1,s[3])});
+let y=T0.getFullYear(),w=at(y);
+if(w.d<START&&w.e>=T0){pred[r.key]={r,...w,st:'open'};return}
+if(w.d<START)w=at(++y);
+const hit=(byRow[r.key]||[]).some(x=>{const f=ymd(x.first_seen);return f&&f>=addD(w.d,-60)});
+let st='soon';
+if(T0>=w.d){if(hit){if(!liveOf(r).length)w=at(y+1)}else st=T0>addD(w.d,30)?'miss':'wait'}
+pred[r.key]={r,...w,st}});
+const stat=r=>{const n=liveOf(r).length,p=pred[r.key];
+if(r.stop)return{c:'miss',t:r.stop};
+if(n)return{c:'on',t:`공고 ${n}건`};
+if(!p)return{c:'',t:'시기 미정'};
+if(p.st==='open')return{c:'soon',t:'접수 기간'};
+if(p.st==='wait')return{c:'wait',t:'확인 필요'};
+if(p.st==='miss')return{c:'miss',t:'올해 없음'};
+return{c:'soon',t:`${p.d.getMonth()+1}월 예상`}};
+LA.push(...Object.values(pred).filter(p=>p.st==='open'&&!liveOf(p.r).length).map(({r,d,e})=>{const iso=t=>`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+return{pool:true,k:'p:'+r.key,link:r.org.url||'',notice:r.u2026||'',title:`${r.org.name} ${r.field} 인력풀 등록`,agency:r.org.name,region:r.region||r.org.region||'',row:r.key,start:iso(d),end:iso(e),e,dd:days(e)}}));
+const lastLink=r=>r.u2026||'https://www.google.com/search?q='+encodeURIComponent('2026 '+r.org.name+' '+r.field+' 모집 공고');
+// box shown when the list is empty: nothing open at all, or nothing left after the filters
+const emptyBox=()=>{const filtered=myReg||myCert||fst!=='all'||cat!=='all'||kw;
+if(filtered&&LA.length)return `<div class="empty"><div class="em-ic">🔍</div><h3>조건에 맞는 공고가 없어요</h3><p>필터를 풀면 지금 열려 있는 공고 <b>${LA.length}건</b>을 볼 수 있어요.</p><div class="em-act"><button type="button" class="em-b p" data-reset>↺ 필터 초기화</button></div></div>`;
+const now=new Date(),next=now.getHours()<9?'오늘 오전 9시':'내일 오전 9시';
+const up=Object.values(pred).filter(p=>p.st==='soon'&&p.d>=T0).sort((a,b)=>a.d-b.d)[0];
+return `<div class="empty"><div class="em-ic"><span class="em-pulse"></span>📡</div><h3>지금은 열려 있는 모집이 없어요</h3>
+<p>새 모집이 올라오면 이 자리에 바로 보여 드릴게요.<br>조금만 기다려 주세요.</p>
+<div class="em-info"><div><span>다음 확인</span><b>${next}</b><small>기관 사이트 자동 수집</small></div>${up?`<div><span>다음 예상 모집</span><b>${kd(up.d)}</b><small>${esc(up.r.field)} · ${esc(up.r.org.name)}</small></div>`:''}</div>
+<div class="em-act"><a class="em-b p" href="#soon">곧 열릴 모집 보기</a>${TG?`<a class="em-b" href="${esc(TG)}">텔레그램 알림 받기</a>`:''}</div></div>`};
+document.addEventListener('click',e=>{if(e.target.closest('[data-reset]'))$('reset').click()});
+const CERT={경영:'경영지도사',기술:'기술지도사',공통:'경영·기술 공통'};
+const star=(id,s)=>`<button class="fv${s?' s':''}${isFav(id)?' on':''}" data-id="${esc(id)}" aria-pressed="${isFav(id)}" aria-label="관심">${isFav(id)?'★':'☆'}${s?'':isFav(id)?' 관심':' 관심'}</button>`;
+
+// chips
+const CH=(el,list,cur)=>{$(el).innerHTML=list.map(([v,t])=>`<button class="chip" data-v="${v}" aria-pressed="${v===cur}">${t}</button>`).join('')};
+const drawChips=()=>{
+CH('fSt',[['all','전체'],['week','마감 임박 (7일)'],['new','새 공고'],['pool','인력풀 분야'],['fav','관심']],fst);
+const n=k=>LA.filter(x=>catsOf(x).includes(k)).length;
+$('fCat').innerHTML=[['all','전체',LA.length],...CATS.map(([k,t])=>[k,t,n(k)]),...(n('etc')?[['etc','기타',n('etc')]]:[])].map(([v,t,c])=>`<button class="chip${c?'':' zero'}" data-v="${v}" aria-pressed="${v===cat}">${t}<i>${c}</i></button>`).join('')};
+
+let L=[],shown=5;
+const pick=()=>{L=LA.filter(x=>inReg(x.region)&&inCert(rowOf[x.row])&&(!kw||nos(x.title+(x.agency||'')+(rowOf[x.row]?rowOf[x.row].org.name+rowOf[x.row].field:'')+(x.ai?x.ai.summary.join('')+x.ai.target+x.ai.qual:'')).includes(kw)));
+const f={week:x=>x.dd!==null&&x.dd<=7,new:isNew,pool:x=>x.row,fav:x=>isFav('n:'+x.link)}[fst];
+const list=(f?L.filter(f):L.slice()).filter(x=>cat==='all'||catsOf(x).includes(cat));
+list.sort(sort==='fit'?(a,b)=>(fitOf(b)??-1)-(fitOf(a)??-1)||(a.dd??9e9)-(b.dd??9e9):sort==='new'?(a,b)=>(b.first_seen||'').localeCompare(a.first_seen||'')||(a.dd??9e9)-(b.dd??9e9):(a,b)=>(a.dd??9e9)-(b.dd??9e9));
+// rows taken from the pool table (no 기업마당 notice) always go after real notices, whatever the sort
+return [...list.filter(x=>!x.pool),...list.filter(x=>x.pool)]};
+// AI fit for my 자격 (higher of the two when 자격 is 전체); null before the notice is summarized
+const fitOf=x=>x.ai?(myCert==='경영'?x.ai.fit_mgmt:myCert==='기술'?x.ai.fit_tech:Math.max(x.ai.fit_mgmt,x.ai.fit_tech)):null;
+const drawFeed=()=>{const list=pick(),vis=list.slice(0,shown);
+$('fCnt').textContent=list.length+'건';
+$('jobsMore').hidden=list.length<=shown;$('jobsMore').textContent=`더 보기 (${list.length-shown}건 더)`;
+$('jobs').innerHTML=vis.map(x=>{const r=rowOf[x.row],f=ymd(x.first_seen),ago=f?-days(f):null,st=ymd(x.start);
+const hot=x.dd!==null&&x.dd<=7,dl=x.dd===null?'마감일 미표기':x.dd===0?'D-day 오늘 마감':'D-'+x.dd;
+return `<article class="job" data-k="${esc(x.k||x.link)}" title="눌러서 AI 분석 보기"><div class="chips2">${ago!==null&&ago<=3?`<span class="cp new">${ago===0?'오늘':ago===1?'어제':ago+'일 전'} 수집</span>`:''}<span class="cp dd${hot?' hot':''}">${dl}</span>${x.pool?'<span class="cp pool">인력풀 표 기준</span>':''}${x.explicit?'<span class="cp ok">신청대상에 지도사 명시</span>':''}${x.ai?`<span class="cp fit${fitOf(x)<60?' lo':''}">AI 매칭 ${fitOf(x)}%</span>`:''}<span class="cp">📍 ${esc(x.region||'전국')}</span>${star('n:'+(x.k||x.link))}${x.notice||x.link?`<a class="og" href="${esc(x.notice||x.link)}">${x.pool&&!x.notice?'기관 사이트':'공고 원문'} ↗</a>`:''}</div>
+<div class="ag">${esc(x.agency||'기업마당 공고')}</div><h3>${esc(x.title)}</h3>
+<dl class="mb"><dt>접수기간</dt><dd>${st?md2(st)+' ~ ':''}${x.e?`${md2(x.e)}(${wd(x.e)}) 마감`:'<span class="noend">마감일 미표기 · 첨부 공고문 확인</span>'}</dd><dt>인력풀 분야</dt><dd>${r?esc(r.org.name+' · '+r.field):'아직 분류 안 됨 (인력풀 표에 없는 모집)'}</dd>${x.pool?`<dt>안내</dt><dd>수집 공고 없음 · ${x.notice?'기관 사이트 공고 원문 있음':'기관 사이트에서 등록'}</dd>`:`<dt>등록일</dt><dd>${esc((x.reg||'').slice(5).replace('-','.'))} · ${esc(x.src||'기업마당')}</dd>`}</dl></article>`}).join('')||emptyBox()};
+
+// sidebar
+const SC={on:'r',wait:'a',soon:''};
+const drawSide=()=>{const P2=Object.values(pred).filter(p=>inReg(p.r.org.region)&&inCert(p.r));
+const fut=P2.filter(p=>(p.st==='soon'||p.st==='open')&&!liveOf(p.r).length).sort((a,b)=>(a.st==='open'?-1:0)-(b.st==='open'?-1:0)||a.d-b.d);
+$('upList').innerHTML=fut.slice(0,6).map(p=>`<a class="li" href="${esc(lastLink(p.r))}"><b>${esc(p.r.field)}</b><span>${esc(p.r.org.name)} · 작년 ${esc(p.r.w2026)}</span><em>${p.st==='open'?'~'+kd(p.e):kd(p.d)}</em></a>`).join('')||'<p class="wnote">예상 일정이 없습니다.</p>';
+const wt=P2.filter(p=>p.st==='wait').sort((a,b)=>a.d-b.d);
+$('waitw').hidden=!wt.length;
+$('waitList').innerHTML=wt.map(p=>`<a class="li" href="${esc(p.r.org.url||lastLink(p.r))}"><b>${esc(p.r.field)}</b><span>${esc(p.r.org.name)} · 기관 사이트 확인 ↗</span><em class="a">${-days(p.d)}일 지남</em></a>`).join('');
+const ns=LA.filter(x=>isFav('n:'+(x.k||x.link))),rs=rows.filter(r=>isFav(rid(r)));
+$('favList').innerHTML=ns.map(x=>`<a class="li" href="${esc(x.link)}"><b>${esc(x.title)}</b><span>공고</span><em class="r">${x.dd===null?'마감 ?':x.dd===0?'D-day':'D-'+x.dd}</em></a>`).join('')+
+rs.map(r=>{const s=stat(r);return `<a class="li" href="${esc(lastLink(r))}"><b>${esc(r.field)}</b><span>${esc(r.org.name)}</span><em class="${SC[s.c]??''}">${esc(s.t)}</em></a>`}).join('')||'<p class="wnote">공고 카드의 ☆ 관심이나 인력풀 표의 ☆을 누르면 여기에 모입니다.</p>';
+$('tFav').textContent=ns.length+rs.length};
+
+// figures and header counts
+const drawKpi=()=>{const all=LA.filter(x=>inReg(x.region)&&inCert(rowOf[x.row])),week=all.filter(x=>x.dd!==null&&x.dd<=7).sort((a,b)=>a.dd-b.dd);
+$('kOpen').innerHTML=`${all.length}<small>건</small>`;$('kOpenS').textContent=`수집 공고 ${all.filter(x=>!x.pool).length} · 인력풀 표 기준 ${all.filter(x=>x.pool).length}`;
+$('kWeek').innerHTML=`${week.length}<small>건</small>`;$('kWeekS').textContent=week.length?`가장 빠른 마감 ${md2(week[0].e)}(${wd(week[0].e)})`:'급한 마감 없음';
+const nx=Object.values(pred).filter(p=>p.st==='soon'&&p.d>T0&&inReg(p.r.org.region)&&inCert(p.r)).sort((a,b)=>a.d-b.d)[0];
+$('kNext').innerHTML=nx?`${nx.d.getMonth()+1}<small>월</small> ${nx.d.getDate()}<small>일</small>`:'–';$('kNextS').textContent=nx?nx.r.field:'';
+const R=rows.filter(r=>inReg(r.org.region)&&inCert(r)),orgs=new Set(R.map(r=>r.org));
+$('kPool').innerHTML=`${orgs.size}<small>곳</small>`;$('kPoolS').textContent=`${R.length}개 분야`;
+$('tOpen').textContent=all.length;$('tPool').textContent=R.length};
+
+// pool table
+let grp='전체',kw2='';
+const drawTbl=()=>{const m=T0.getMonth();
+const list=rows.filter(r=>inReg(r.org.region)&&inCert(r)&&(grp==='전체'||r.group===grp)&&(!kw2||nos(r.org.name+r.field+(r.desc||'')).includes(kw2)));
+let last='',lo=null,h=`<div class="tr h"><div>분야</div><div class="mh">${[...Array(12)].map((_,i)=>`<span>${i+1}</span>`).join('')}</div><div class="ws">작년 모집</div><div>상태</div></div>`;
+list.forEach(r=>{if(r.group!==last&&grp==='전체'){h+=`<div class="grp">${esc(r.group)}</div>`;last=r.group}
+if(r.org!==lo){const n=list.filter(x=>x.org===r.org).length;h+=`<div class="orgh">${r.org.url?`<a href="${esc(r.org.url)}">${esc(r.org.name)} ↗</a>`:esc(r.org.name)}<small>${esc(r.org.region||'전국')} · ${n}개 분야</small></div>`;lo=r.org}
+const s=span(r.w2026),live=liveOf(r);const cells=[...Array(12)].map((_,i)=>{let c='';if(s){const a=s[0]-1,b=s[2]-1;if(a<=b?(i>=a&&i<=b):(i>=a||i<=b))c='w'}if(live.some(x=>x.e&&x.e.getMonth()===i))c='n';return `<i class="${c}${i===m?' now':''}"></i>`}).join('');
+const st=stat(r);
+h+=`<div class="tr"><div>${star(rid(r),1)}${esc(r.field)}</div><div class="mm">${[...Array(12)].map((_,i)=>`<span>${i+1}</span>`).join('')}</div><div class="strip">${cells}</div><div class="ws"><a class="lk" href="${esc(lastLink(r))}">${r.w2026?esc(r.w2026):'미정'} ↗</a></div><span class="st ${st.c}">${esc(st.t)}</span></div>`});
+$('tbl').innerHTML=list.length?h:h+'<div class="tr"><span style="color:var(--mute)">검색 결과가 없습니다.</span></div>'};
+
+const drawAll=()=>{drawChips();drawKpi();drawFeed();drawSide();drawTbl()};
+
+// events
+$('fSt').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;fst=b.dataset.v;shown=5;drawChips();drawFeed()});
+$('fCat').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.v;shown=5;drawChips();drawFeed()});
+document.querySelectorAll('.kpi[data-k]').forEach(b=>b.addEventListener('click',()=>{fst=b.dataset.k;shown=5;drawChips();drawFeed();$('feed').scrollIntoView({behavior:'smooth'})}));
+$('reg').innerHTML+=RG.map(r=>`<option${r===myReg?' selected':''}>${r}</option>`).join('');
+$('reg').addEventListener('change',e=>{myReg=e.target.value;store('region',myReg);shown=5;drawAll()});
+$('sort').addEventListener('change',e=>{sort=e.target.value;drawFeed()});
+$('jobsMore').addEventListener('click',()=>{shown+=5;drawFeed()});
+$('reset').addEventListener('click',()=>{myReg='';myCert='';fst='all';cat='all';kw='';shown=5;$('q').value='';$('reg').value='';store('region','');store('cert','');drawAll()});
+// skip half-typed Korean (a lone consonant or vowel) and keep the list height while typing
+const keepH=(el,v)=>{if(v&&!el.style.minHeight)el.style.minHeight=el.offsetHeight+'px';if(!v)el.style.minHeight=''};
+$('q').addEventListener('input',e=>{const v=e.target.value;if(e.isComposing&&/[ㄱ-ㅎㅏ-ㅣ]$/.test(v))return;keepH($('jobs'),v);kw=nos(v);shown=5;drawFeed()});
+$('q2').addEventListener('input',e=>{const v=e.target.value;if(e.isComposing&&/[ㄱ-ㅎㅏ-ㅣ]$/.test(v))return;keepH($('tbl'),v);kw2=nos(v);drawTbl()});
+$('gch').innerHTML=['전체',...P.groups.map(g=>g.name)].map(g=>`<button class="chip" aria-pressed="${g===grp}">${esc(g)}</button>`).join('');
+$('gch').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;grp=b.textContent;$('gch').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));drawTbl()});
+$('tbl').addEventListener('click',e=>{const t=e.target.closest('.tr:not(.h)');if(t&&!e.target.closest('a,.fv')&&matchMedia('(max-width:760px)').matches)t.classList.toggle('x')});
+document.addEventListener('click',e=>{const b=e.target.closest('.fv');if(!b)return;e.preventDefault();const id=b.dataset.id;
+fav=isFav(id)?fav.filter(x=>x!==id):[...fav,id];store('fav',JSON.stringify(fav));drawFeed();drawSide();drawTbl()});
+// header tab follows the section in view
+const secs=['feed','pool','guide'].map($);
+addEventListener('scroll',()=>{let cur='feed';secs.forEach(s=>{if(s&&s.getBoundingClientRect().top<120)cur=s.id});$('tabs').querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+if(TG){$('tgLink').href=TG;$('tgBtn').href=TG}else{$('tgLink').hidden=true;$('tgBtn').classList.add('off');$('tgBtn').textContent='알림방 링크 준비 중'}
+$('upd').textContent=`마지막 수집 ${BUILT||'—'}`;
+$('memo').innerHTML=P.memo.filter(m=>!m.startsWith('진입 순서')).map(m=>`<li>${esc(m)}</li>`).join('');
+$('refs').innerHTML=P.refs.map(r=>`<a href="${esc(r.url)}">${esc(r.name)} ↗</a>`).join('');
+drawAll();
+// 수집 현황: one row per site from state.json (check.py writes it every morning)
+{const okN=SRC.filter(s=>s.ok).length,bad=SRC.length-okN,hm=t=>t?t.slice(5).replace('-','.'):'—';
+$('srcBadge').textContent=SRC.length?`${SRC.length}곳 자동 수집`:'기관 사이트 자동 수집';
+if(bad){$('srcDot').style.background='#f43f5e';$('srcBadge').textContent+=` (${bad}곳 실패)`}
+$('srcSum').textContent=SRC.length?`${SRC.length}곳 중 ${okN}곳 정상 · ${hm(SRC[0].at)} 확인`:'';
+$('srcs').innerHTML=SRC.length?`<div class="sr h"><span>수집처</span><span>읽는 곳</span><span>상태</span><span>확인 시각</span><span class="n">확인한 글</span><span class="n">지원 가능</span></div>`+SRC.map(s=>{const live=LA.filter(x=>!x.pool&&(x.src||'기업마당')===s.name).length;
+return`<div class="sr"><a href="${esc(s.url)}">${esc(s.name)} ↗</a><span class="m">${esc(s.what)}</span>${s.ok?'<span class="ok">● 정상</span>':`<span class="ok no" title="마지막 정상 ${esc(hm(s.last_ok))}">● 실패 · ${esc(s.err||'')}</span>`}<span class="m">${hm(s.at)}</span><span class="n c">${s.ok?s.n+'건':'—'}</span><span class="n">${live}건</span></div>`}).join('')+`<div class="foot">확인한 글 중 모집 공고만 골라 AI가 지도사 지원 가능 여부를 판단합니다. 실패한 곳은 다음 날 다시 확인하며, 그동안 마지막으로 수집한 공고는 그대로 보입니다.</div>`
+:`<div class="sr"><span class="m">다음 수집(오전 9시) 후에 표시됩니다.</span></div>`}
+// AI side panel: opens from the card's "AI 분석 보기" button
+const openAI=k=>{const x=LA.find(y=>(y.k||y.link)===k);if(!x)return;const a=x.ai,st=ymd(x.start),r=rowOf[x.row];
+const fit=(n,v)=>`<div>${n}<strong>${v}%</strong><span class="fbar"><i style="width:${v}%"></i></span></div>`;
+$('drwHead').innerHTML=`<div class="ag">${esc(x.agency||'기업마당 공고')}</div><h3>${esc(x.title)}</h3>`;
+$('drwBody').innerHTML=x.pool?`<dl><dt>접수기간</dt><dd>${md2(ymd(x.start))} ~ ${md2(x.e)}(${wd(x.e)})</dd><dt>기관</dt><dd>${esc(r.org.name)}</dd><dt>분야</dt><dd>${esc(r.field)}</dd>${r.desc?`<dt>하는 일</dt><dd>${esc(r.desc)}</dd>`:''}${r.note?`<dt>비고</dt><dd>${esc(r.note)}</dd>`:''}</dl><p class="note">수집한 공고가 없는 항목입니다. 내용은 인력풀 표에 정리해 둔 것이며 AI 분석이 아닙니다. 마감과 등록 방법은 ${x.notice?'공고 원문':'기관 사이트'}에서 꼭 확인하세요.</p>`:!a?`<dl><dt>접수기간</dt><dd>${st?md2(st)+' ~ ':''}${x.e?`${md2(x.e)}(${wd(x.e)}) 마감`:'<span class="noend">마감일 미표기 · 첨부 공고문 확인</span>'}</dd><dt>인력풀 분야</dt><dd>${r?esc(r.org.name+' · '+r.field):'아직 분류 안 됨'}</dd></dl><p class="note">이 공고는 아직 AI 분석 전입니다. 다음 수집 때 채워집니다.</p>`:`<div class="sum"><b>✨ AI 3줄 요약</b><ul>${a.summary.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+<div class="fits">${fit('경영지도사 매칭',a.fit_mgmt)}${fit('기술지도사 매칭',a.fit_tech)}</div>
+<dl><dt>접수기간</dt><dd>${st?md2(st)+' ~ ':''}${x.e?`${md2(x.e)}(${wd(x.e)}) 마감`:'<span class="noend">마감일 미표기 · 첨부 공고문 확인</span>'}</dd><dt>모집 대상</dt><dd>${esc(a.target)}</dd><dt>자격 요건</dt><dd>${esc(a.qual)}</dd><dt>접수 방법</dt><dd>${esc(a.method)}</dd><dt>제출 서류</dt><dd>${a.docs.length?`<ul>${a.docs.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:'원문 확인'}</dd></dl>
+<p class="note">AI 가 공고 본문을 읽고 정리한 내용입니다. 지원 전 원문을 꼭 확인하세요.</p>`;
+// pool-table item: 공고 원문 when the row has the notice address (u2026), 기관 사이트 beside it
+const go=x.pool?(x.notice||x.link):x.link;$('drwGo').href=go||'#';$('drwGo').hidden=!go;$('drwGo').textContent=x.pool&&!x.notice?'기관 사이트 ↗':'공고 원문 보기 ↗';$('drwOrg').hidden=x.pool?!(x.notice&&x.link):!(r&&r.org.url);if(r&&r.org.url)$('drwOrg').href=r.org.url;$('dim').classList.add('on');$('drw').classList.add('on');$('drw').setAttribute('aria-hidden','false');$('drwX').focus()};
+const closeAI=()=>{$('dim').classList.remove('on');$('drw').classList.remove('on');$('drw').setAttribute('aria-hidden','true')};
+// click anywhere on a notice card opens the panel, except its links and buttons (관심, 원문)
+document.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const c=e.target.closest('.job[data-k]');if(c)openAI(c.dataset.k)});
+$('dim').addEventListener('click',closeAI);$('drwX').addEventListener('click',closeAI);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAI()});
+}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;if(/^https?:/i.test(a.getAttribute('href'))&&a.host!==location.host){a.target='_blank';a.rel='noopener'}});
+</script>
+</body>
+</html>
