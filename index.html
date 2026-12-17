@@ -319,7 +319,7 @@ footer .fct{display:block;margin-top:6px}footer .fct a{color:#1d4ed8;text-decora
 #fCat{border-top:1px solid var(--soft);padding-top:8px}
 .main{padding-top:18px}.sech{gap:6px 8px}.sech small{flex-basis:100%;order:9}#feed .sech small{display:none}
 #jobs{border-radius:14px}.job{grid-template-columns:70px minmax(0,1fr) 40px;gap:0 10px;padding:13px 6px 13px 12px;align-items:start}
-.mdl{border-radius:10px;padding:7px 2px;font-size:17px}.mdl small{margin-top:2px}.mdl.no{font-size:15px}
+.mdl{border-radius:10px;padding:7px 2px;font-size:17px}.mdl small{margin-top:2px}.mdl.no{font-size:15px}.mdl .wd{display:none}
 .jt h3{font-size:16px;line-height:1.38;margin:2px 0 6px}.jt .g{gap:2px 8px}
 .js .og{display:none}.js .fv{border:0;background:none;width:40px;height:40px;padding:0;justify-content:center;font-size:20px}
 .neh{padding:10px 12px}
@@ -569,7 +569,7 @@ $('fNote').textContent=tab==='J'?'지도사 자격으로 지원할 수 있는 �
 $('jobsMore').hidden=list.length<=shown;$('jobsMore').textContent=`더 보기 (${list.length-shown}건 더)`;
 $('jobsMay').hidden=!MAY.length||tab==='J';$('jobsMay').textContent=showMay?'기관 재량 공고 숨기기':`기관 재량 공고 ${MAY.length}건도 보기 · 기관이 따로 인정해야 지원 가능`;
 $('jobs').innerHTML=vis.map((x,i)=>{const f=ymd(x.first_seen),ago=f?-days(f):null,st=ymd(x.start),q=x.ai&&QF[x.ai.qual_fit];
-const dl=x.dd===null?(x.always?['상시','모집']:['미확인','마감일']):[x.dd===0?'오늘':'D-'+x.dd,`${md2(x.e)}(${wd(x.e)})`];
+const dl=x.dd===null?(x.always?['상시','모집']:['미확인','마감일']):x.dd===0?['오늘 마감',`${md2(x.e)}(${wd(x.e)})`]:['D-'+x.dd,`${md2(x.e)}<span class="wd">(${wd(x.e)})</span>까지`];
 const tag=x.explicit?'<b class="ok2" title="공고의 신청대상 또는 지원자격에 경영·기술지도사가 적혀 있습니다">지도사 명시</b>':'',fitTag=q&&!(x.explicit&&q[0]==='qok')?`<b class="${q[0]==='qok'?'ok1':''}" title="${esc(x.ai.qual_why||'')}">${q[1].split(' · ')[0]}</b>`:'';
 const g=[x.pool?'<b>수집 공고 없음 · 인력풀 표 기준</b>':'',tag,fitTag,x.ai&&!noFit(x)?`<span>AI 매칭 ${fitOf(x)}%</span>`:'',st?`<span class="pc">접수 시작 ${md2(st)}</span>`:'',ago!==null&&ago<=3?`<span>${ago===0?'오늘':ago===1?'어제':ago+'일 전'} 수집</span>`:''].join('');
 return (i===n1?`<h3 class="neh">마감일 미확인 ${nE}건<small>접수 여부를 원문에서 확인하시기 바랍니다. 수집 후 30일이 지나면 목록에서 제외됩니다.</small></h3>`:'')+`<article class="job" data-k="${esc(x.k||x.link)}" title="눌러서 상세 보기"><div class="mdl${x.dd===null?(x.always?'':' no'):x.dd<=7?' hot':''}">${dl[0]}<small>${dl[1]}</small></div>
