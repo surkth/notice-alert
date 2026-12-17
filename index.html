@@ -333,6 +333,14 @@ footer .fct{display:block;margin-top:6px}footer .fct a{color:#1d4ed8;text-decora
 .acc{padding:0 14px;border:1px solid var(--rule);border-radius:12px;background:#fff}.acc+*{margin-top:10px}.acc[aria-expanded=false]+*{display:none}
 .gblk{margin:10px 0 0}.gblk>h3{display:none}
 }
+.ftabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);border-radius:12px;background:var(--soft);padding:4px;gap:4px;margin-bottom:12px}
+.ftabs button{border:0;background:none;border-radius:9px;padding:9px 10px;font:inherit;font-size:15.5px;font-weight:700;color:#475569;cursor:pointer;min-height:44px}
+.ftabs button i{font-style:normal;font-size:14px;margin-left:5px;padding:1px 8px;border-radius:99px;background:#e2e8f0;color:#334155}
+.ftabs button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.16)}
+.ftabs button[aria-pressed=true]#tbJ i{background:#15803d;color:#fff}.ftabs button[aria-pressed=true]#tbE i{background:var(--navy);color:#fff}
+.ftabs button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.fnote{margin:0 0 12px;font-size:14.5px;color:var(--mute)}
+@media(max-width:760px){.ftabs button{font-size:15px;padding:8px 4px}.ftabs button i{margin-left:4px;padding:1px 7px}}
 </style>
 </head>
 <body>
@@ -374,6 +382,8 @@ footer .fct{display:block;margin-top:6px}footer .fct a{color:#1d4ed8;text-decora
 <div class="main">
 <section id="feed">
 <div class="sech"><span class="sno">01</span><h2>모집 공고</h2><span class="cnt" id="fCnt">0건</span><small>공고 게시 후 접수 기간 안에 지원</small><span class="tools"><select id="sort" aria-label="정렬"><option value="dd">마감 임박순</option><option value="new">최신 수집순</option><option value="fit">AI 매칭순</option></select></span></div>
+<div class="ftabs" role="group" aria-label="지원 조건"><button type="button" id="tbJ"><span class="pc">지도사 자격으로 지원</span><span class="mo">지도사 자격</span><i id="nJ"></i></button><button type="button" id="tbE"><span class="pc">경력·자격 확인 필요</span><span class="mo">경력·확인 필요</span><i id="nE"></i></button></div>
+<p class="fnote" id="fNote"></p>
 <div class="feed" id="jobs"></div>
 <button class="more" id="jobsMore" type="button" hidden></button>
 <button class="more may" id="jobsMay" type="button" hidden></button>
@@ -481,7 +491,7 @@ const catText=x=>x.title+' '+(x.ai?x.ai.target:'')+' '+(rowOf[x.row]?rowOf[x.row
 // one 종류 per notice (no notice shows under two buttons): the first match in CATS order wins
 // priority: specific roles first, the broad 컨설턴트·전문가 words and 자문 last (교육전담 운영사 -> 공급·수행기관, not 강사)
 const PRIO=['eval','rnd','pm','mentor','org','lect','cons','adv'];
-// 「지도사 맞춤」: 카드에 ✔ 지도사 명시·지도사 가능이 붙는 실제 공고만 (인력풀 표 기준·경력으로 가능·미확인은 빠짐)
+// 「지도사 자격으로 지원」 탭: 카드에 ✔ 지도사 명시·지도사 가능이 붙는 실제 공고만 (인력풀 표 기준·경력으로 가능·미확인은 빠짐)
 const isJd=x=>!x.pool&&!!(x.explicit||(x.ai&&x.ai.qual_fit==='지도사 가능'));
 const catsOf=x=>{const t=catText(x),k=PRIO.find(k=>CATS.find(c=>c[0]===k)[2].test(t));return[k||'etc']};
 let fav=[];try{fav=JSON.parse(load('fav','[]'))}catch(_){}
@@ -535,15 +545,15 @@ const CH=(el,list,cur)=>{$(el).innerHTML=list.map(([v,t])=>`<button class="chip"
 const drawChips=()=>{const LV=showMay?LA.concat(MAY):LA;
 CH('fSt',[['all','전체'],['week',two('마감 임박 (7일)','7일 안에')],['new','새 공고'],['pool',two('인력풀 분야','인력풀')],['fav','관심']],fst);
 const n=k=>LV.filter(x=>catsOf(x).includes(k)).length;
-$('fCat').innerHTML=[['all','전체',LV.length],['jd','✔ 지도사 맞춤',LV.filter(isJd).length],...CATS.map(([k,t])=>[k,t,n(k)]),...(n('etc')?[['etc','기타',n('etc')]]:[])].filter(([v,,c])=>c||v==='all'||v===cat).map(([v,t,c])=>`<button class="chip" data-v="${v}" aria-pressed="${v===cat}">${t}<i>${c}</i></button>`).join('');
+$('fCat').innerHTML=[['all','전체',LV.length],...CATS.map(([k,t])=>[k,t,n(k)]),...(n('etc')?[['etc','기타',n('etc')]]:[])].filter(([v,,c])=>c||v==='all'||v===cat).map(([v,t,c])=>`<button class="chip" data-v="${v}" aria-pressed="${v===cat}">${t}<i>${c}</i></button>`).join('');
 drawReset()};
 // 걸린 조건이 있을 때만 초기화 버튼을 쓸 수 있음 (휴대폰에서는 그때만 보임)
 const drawReset=()=>{const on=!!(myReg||fst!=='all'||cat!=='all'||kw);$('reset').disabled=!on;$('reset').classList.toggle('on',on)};
 
-let L=[],shown=STEP();
+let L=[],shown=STEP(),tab='J';const inJ=isJd; // 인력풀 표 기준 항목(작년 일정 추정)은 확인 필요 쪽
 const pick=()=>{L=(showMay?LA.concat(MAY):LA).filter(x=>inReg(x.region)&&inCert(rowOf[x.row])&&(!kw||nos(x.title+(x.agency||'')+(rowOf[x.row]?rowOf[x.row].org.name+rowOf[x.row].field:'')+(x.ai?x.ai.summary.join('')+x.ai.target+x.ai.qual:'')).includes(kw)));
 const f={week:x=>x.dd!==null&&x.dd<=7,new:isNew,pool:x=>x.row,fav:x=>isFav('n:'+(x.k||x.link))}[fst];
-const list=(f?L.filter(f):L.slice()).filter(x=>cat==='all'||(cat==='jd'?isJd(x):catsOf(x).includes(cat)));
+const list=(f?L.filter(f):L.slice()).filter(x=>cat==='all'||catsOf(x).includes(cat));
 list.sort(sort==='fit'?(a,b)=>(fitOf(b)??-1)-(fitOf(a)??-1)||(a.dd??9e9)-(b.dd??9e9):sort==='new'?(a,b)=>(b.first_seen||'').localeCompare(a.first_seen||'')||(a.dd??9e9)-(b.dd??9e9):(a,b)=>(a.dd??9e9)-(b.dd??9e9));
 // rows taken from the pool table (no 기업마당 notice) always go after real notices, whatever the sort
 // 마감일 미확인 공고는 정렬과 관계없이 맨 아래에 따로 묶음
@@ -553,17 +563,21 @@ const noEnd=x=>x.dd===null&&!x.always&&!x.pool;
 const QF={'지도사 가능':['qok','지도사 가능','ok'],'경력으로 가능':['qexp','경력으로 가능','exp'],'기관 재량':['qmay','기관 재량',''],'자격 미확인':['qunk','자격 미확인 · 공고문 확인','unk']};
 const noFit=x=>x.ai&&x.ai.qual_fit&&!['지도사 가능','경력으로 가능'].includes(x.ai.qual_fit); // 기관 재량·미확인: % 대신 판정만
 const fitOf=x=>x.ai?(myCert==='경영'?x.ai.fit_mgmt:myCert==='기술'?x.ai.fit_tech:Math.max(x.ai.fit_mgmt,x.ai.fit_tech)):null;
-const drawFeed=()=>{const list=pick(),vis=list.slice(0,shown),nE=list.filter(noEnd).length,n1=vis.findIndex(noEnd);
-$('fCnt').textContent=list.length+'건';
+const drawFeed=()=>{const allP=pick(),cJ=allP.filter(inJ).length,cE=allP.length-cJ,list=allP.filter(x=>inJ(x)===(tab==='J')),vis=list.slice(0,shown),nE=list.filter(noEnd).length,n1=vis.findIndex(noEnd);
+$('fCnt').textContent=allP.length+'건';$('nJ').textContent=cJ;$('nE').textContent=cE;$('tbJ').setAttribute('aria-pressed',tab==='J');$('tbE').setAttribute('aria-pressed',tab==='E');
+$('fNote').textContent=tab==='J'?'지도사 자격으로 지원할 수 있는 공고입니다. 일부는 경력 연수도 요구합니다.':'해당 분야 경력이 필요하거나 지원자격을 원문에서 확인해야 하는 공고입니다.';
 $('jobsMore').hidden=list.length<=shown;$('jobsMore').textContent=`더 보기 (${list.length-shown}건 더)`;
-$('jobsMay').hidden=!MAY.length;$('jobsMay').textContent=showMay?'기관 재량 공고 숨기기':`기관 재량 공고 ${MAY.length}건도 보기 · 기관이 따로 인정해야 지원 가능`;
+$('jobsMay').hidden=!MAY.length||tab==='J';$('jobsMay').textContent=showMay?'기관 재량 공고 숨기기':`기관 재량 공고 ${MAY.length}건도 보기 · 기관이 따로 인정해야 지원 가능`;
 $('jobs').innerHTML=vis.map((x,i)=>{const f=ymd(x.first_seen),ago=f?-days(f):null,st=ymd(x.start),q=x.ai&&QF[x.ai.qual_fit];
 const dl=x.dd===null?(x.always?['상시','모집']:['미확인','마감일']):[x.dd===0?'오늘':'D-'+x.dd,`${md2(x.e)}(${wd(x.e)})`];
 const tag=x.explicit?'<b class="ok2" title="공고의 신청대상 또는 지원자격에 경영·기술지도사가 적혀 있습니다">지도사 명시</b>':'',fitTag=q&&!(x.explicit&&q[0]==='qok')?`<b class="${q[0]==='qok'?'ok1':''}" title="${esc(x.ai.qual_why||'')}">${q[1].split(' · ')[0]}</b>`:'';
 const g=[x.pool?'<b>수집 공고 없음 · 인력풀 표 기준</b>':'',tag,fitTag,x.ai&&!noFit(x)?`<span>AI 매칭 ${fitOf(x)}%</span>`:'',st?`<span class="pc">접수 시작 ${md2(st)}</span>`:'',ago!==null&&ago<=3?`<span>${ago===0?'오늘':ago===1?'어제':ago+'일 전'} 수집</span>`:''].join('');
 return (i===n1?`<h3 class="neh">마감일 미확인 ${nE}건<small>접수 여부를 원문에서 확인하시기 바랍니다. 수집 후 30일이 지나면 목록에서 제외됩니다.</small></h3>`:'')+`<article class="job" data-k="${esc(x.k||x.link)}" title="눌러서 상세 보기"><div class="mdl${x.dd===null?(x.always?'':' no'):x.dd<=7?' hot':''}">${dl[0]}<small>${dl[1]}</small></div>
 <div class="jt"><div class="o">${esc(x.agency||'기업마당 공고')} · ${esc(x.region||'전국')}</div><h3><button type="button" class="jo" aria-haspopup="dialog">${esc(x.title)}</button></h3><div class="g">${g}</div></div>
-<div class="js">${star('n:'+(x.k||x.link))}${x.notice||x.link?`<a class="og" href="${esc(x.notice||x.link)}">${x.pool&&!x.notice?'기관 사이트':'공고 원문'} ↗</a>`:''}</div></article>`}).join('')||emptyBox()};
+<div class="js">${star('n:'+(x.k||x.link))}${x.notice||x.link?`<a class="og" href="${esc(x.notice||x.link)}">${x.pool&&!x.notice?'기관 사이트':'공고 원문'} ↗</a>`:''}</div></article>`}).join('')||((tab==='J'?cE:cJ)?`<div class="empty"><h3>이 조건의 공고는 다른 탭에 있습니다</h3><div class="em-act"><button type="button" class="em-b p" id="goOther">${tab==='J'?'경력·자격 확인 필요':'지도사 자격으로 지원'} ${tab==='J'?cE:cJ}건 보기</button></div></div>`:emptyBox())};
+const setTab=v=>{if(v===tab)return;tab=v;shown=STEP();drawFeed()};
+$('tbJ').addEventListener('click',()=>setTab('J'));$('tbE').addEventListener('click',()=>setTab('E'));
+document.addEventListener('click',e=>{if(e.target.closest('#goOther')){setTab(tab==='J'?'E':'J');$(tab==='J'?'tbJ':'tbE').focus()}});
 
 // sidebar
 const SC={on:'r',wait:'a',soon:''};
