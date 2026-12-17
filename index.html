@@ -160,7 +160,7 @@ button,select,input{font:inherit}
 .rg .hd1 .rgn{margin-left:auto;flex:none;font-size:14px;font-weight:600;color:#334155;background:var(--soft);border-radius:7px;padding:1px 8px}
 .rg h3{margin:2px 0 0;font-size:16.5px;line-height:1.4}
 .rg .chips{display:flex;gap:6px;flex-wrap:nowrap;overflow:hidden}.rg .c{flex:none;font-size:14px;font-weight:600;border-radius:8px;padding:2px 8px;white-space:nowrap;background:var(--soft);color:#334155}
-.rg .c.per{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}.rg .c.ok{background:#eaf3de;color:#27500a}
+.rg .c.per{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}.rg .c.ok{background:#15803d;color:#fff}
 .rg .qt{background:var(--soft);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.65}.rg .qt b{display:block;font-size:14px;color:var(--mute);margin-bottom:2px}
 .rg .qt .tx{white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.rg .qt.open .tx{-webkit-line-clamp:unset}.rg .qt.none .tx{color:var(--mute)}
 .rg .qt .tgl{border:0;background:none;padding:0;margin-top:4px;font-size:14px;font-weight:600;color:var(--blue);cursor:pointer}
@@ -277,7 +277,7 @@ footer .fct{display:block;margin-top:6px}footer .fct a{color:#1d4ed8;text-decora
 .jt .o{font-size:14px;color:var(--mute);font-weight:600}
 .jt h3{font-size:18px;line-height:1.4;font-weight:700;margin:2px 0 5px}
 .jt .g{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center}
-.jt .g b{color:#334155;background:var(--soft);border-radius:6px;padding:1px 8px}.jt .g b.ok1{color:#27500a;background:#eaf3de}
+.jt .g b{color:#334155;background:var(--soft);border-radius:6px;padding:1px 8px}.jt .g b.ok1{color:#166534;background:#dcfce7}.jt .g b.ok2{color:#fff;background:#15803d}
 .js{display:flex;align-items:center;gap:10px}.js .fv{margin:0;min-height:40px;padding:0 12px;white-space:nowrap}.js .og{min-height:40px;padding:0 14px;white-space:nowrap}
 .neh{margin:0;padding:14px 18px;background:#fffbeb;font-size:16px}.job+.neh{border-top:1px solid var(--rule)}
 .rg .go .how{-webkit-line-clamp:3}
@@ -556,7 +556,7 @@ $('jobsMore').hidden=list.length<=shown;$('jobsMore').textContent=`더 보기 ($
 $('jobsMay').hidden=!MAY.length;$('jobsMay').textContent=showMay?'기관 재량 공고 숨기기':`기관 재량 공고 ${MAY.length}건도 보기 · 기관이 따로 인정해야 지원 가능`;
 $('jobs').innerHTML=vis.map((x,i)=>{const f=ymd(x.first_seen),ago=f?-days(f):null,st=ymd(x.start),q=x.ai&&QF[x.ai.qual_fit];
 const dl=x.dd===null?(x.always?['상시','모집']:['미확인','마감일']):[x.dd===0?'오늘':'D-'+x.dd,`${md2(x.e)}(${wd(x.e)})`];
-const tag=x.explicit?'<b class="ok1" title="공고의 신청대상 또는 지원자격에 경영·기술지도사가 적혀 있습니다">지도사 명시</b>':'',fitTag=q&&!(x.explicit&&q[0]==='qok')?`<b class="${q[0]==='qok'?'ok1':''}" title="${esc(x.ai.qual_why||'')}">${q[1].split(' · ')[0]}</b>`:'';
+const tag=x.explicit?'<b class="ok2" title="공고의 신청대상 또는 지원자격에 경영·기술지도사가 적혀 있습니다">지도사 명시</b>':'',fitTag=q&&!(x.explicit&&q[0]==='qok')?`<b class="${q[0]==='qok'?'ok1':''}" title="${esc(x.ai.qual_why||'')}">${q[1].split(' · ')[0]}</b>`:'';
 const g=[x.pool?'<b>수집 공고 없음 · 인력풀 표 기준</b>':'',tag,fitTag,x.ai&&!noFit(x)?`<span>AI 매칭 ${fitOf(x)}%</span>`:'',st?`<span class="pc">접수 시작 ${md2(st)}</span>`:'',ago!==null&&ago<=3?`<span>${ago===0?'오늘':ago===1?'어제':ago+'일 전'} 수집</span>`:''].join('');
 return (i===n1?`<h3 class="neh">마감일 미확인 ${nE}건<small>접수 여부를 원문에서 확인하시기 바랍니다. 수집 후 30일이 지나면 목록에서 제외됩니다.</small></h3>`:'')+`<article class="job" data-k="${esc(x.k||x.link)}" title="눌러서 상세 보기"><div class="mdl${x.dd===null?(x.always?'':' no'):x.dd<=7?' hot':''}">${dl[0]}<small>${dl[1]}</small></div>
 <div class="jt"><div class="o">${esc(x.agency||'기업마당 공고')} · ${esc(x.region||'전국')}</div><h3><button type="button" class="jo" aria-haspopup="dialog">${esc(x.title)}</button></h3><div class="g">${g}</div></div>
