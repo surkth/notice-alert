@@ -77,7 +77,7 @@ button,select,input{font:inherit}
 .bar h2{margin:0;font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
 .cnt{font-size:14px;font-weight:700;color:#1d4ed8;background:#eff6ff;border:1px solid #dbeafe;border-radius:99px;padding:1px 9px}
 .bar select{font-size:14px;border:1px solid var(--rule);border-radius:9px;padding:5px 9px;background:#f8fafc}
-.feed{display:grid;gap:14px}
+.feed{display:grid;gap:14px;align-content:start}
 .chip i{font-style:normal;font-size:14px;color:var(--mute);margin-left:3px}.chip[aria-pressed="true"] i{color:inherit;opacity:.75}
 .neh{color:var(--amber)}.neh small{display:block;margin-top:3px;font-size:14px;font-weight:400;color:var(--mute);word-break:keep-all}
 .noend{color:var(--amber);font-weight:600}
@@ -339,6 +339,34 @@ footer .fct{display:block;margin-top:6px}footer .fct a{color:#1d4ed8;text-decora
 .ul{pointer-events:none}.ul ellipse,.ul circle{fill:#b8c4d4}#kmap .ul text{font-size:11px;font-weight:500;fill:#475569;text-anchor:end}
 #mapAll{display:flex;width:100%;align-items:center;gap:8px;border:1px solid var(--rule);background:var(--soft);border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;color:var(--ink);margin-top:6px}
 #mapAll b{font-weight:800;color:var(--blue)}#mapAll em{margin-left:auto;font-style:normal;font-weight:700;color:var(--red)}#mapAll:not(:disabled){cursor:pointer}
+/* 일정표 말풍선 */
+.tr:not(.h):hover{background:#f8fbff}
+.mh span{border-radius:6px;transition:background .12s}.mh span.hv{background:#dbe6fb;color:#1d4ed8;font-weight:700}.mh .nowm.hv{background:#1d4ed8;color:#fff}
+.strip i.hv{box-shadow:0 0 0 2px #fff,0 0 0 4px #2563eb;position:relative;z-index:1}
+#tip{position:fixed;z-index:80;left:0;top:0;width:max-content;max-width:min(300px,calc(100vw - 24px));background:#0f172a;color:#e2e8f0;border-radius:10px;padding:10px 13px;font-size:14px;line-height:1.55;pointer-events:none;opacity:0;transition:opacity .12s;word-break:keep-all}
+#tip.on{opacity:1}#tip b{display:block;color:#fff;font-size:15px}#tip dl{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;margin:5px 0 0}#tip dt{color:#94a3b8}#tip dd{margin:0;color:#fff}
+/* 공고와 지도 연결 (마우스) */
+.job{transition:opacity .15s,background .15s}#jobs.linked .job:not(.lk1){opacity:.38}
+#jobs .job.lk1{background:#eff6ff;box-shadow:inset 4px 0 0 #2563eb}#kmap .rp.lk1{fill:#fcd34d}.ftabs button.lk1{box-shadow:inset 0 0 0 2px #2563eb}
+#mapAll{transition:background .15s,border-color .15s}#mapAll.lk1{background:#fef3c7;border-color:#f59e0b}
+/* 목록 전환: 빠지는 공고가 흐려지는 동안 두는 자리 */
+#jobs{position:relative}.ghosts{position:absolute;inset:0;pointer-events:none;overflow:hidden}.ghosts .job{position:absolute;left:0;right:0;border:0;background:#fff}
+/* 상세 창 밀어서 닫기 */
+.drw,.drw .bd,.drw .qt{touch-action:pan-y pinch-zoom}.drw header{cursor:grab}.drw.drag,.dim.drag{transition:none}.drw.drag{user-select:none}
+.drw::before{content:"";position:absolute;left:6px;top:50%;width:4px;height:44px;margin-top:-22px;border-radius:4px;background:#cbd5e1;z-index:1}
+/* 새로 올라온 공고, 주소로 찾은 공고 안내, 상세 창 단추 */
+.jt .g b.nw{background:#1d4ed8;color:#fff}
+#nwBar,#miss{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:12px;padding:9px 12px 9px 14px;margin-bottom:12px;font-size:14.5px;color:#1e3a8a;word-break:keep-all}
+#miss{border-color:#fcd34d;background:#fffbeb;color:#78350f}#nwBar[hidden],#miss[hidden]{display:none}#nwBar p,#miss p{flex:1;min-width:200px;margin:0}
+.nb{min-height:40px;border:1px solid #cbd5e1;background:#fff;color:#1e293b;border-radius:9px;padding:0 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
+.nb:hover{background:#f8fafc}.nb:focus-visible{outline:2px solid #2563eb;outline-offset:1px}
+#drwT{display:flex;padding:10px 22px;border-bottom:1px solid var(--rule)}#drwT>.nb{flex:1}
+#say{position:fixed;left:50%;bottom:84px;width:max-content;transform:translateX(-50%);z-index:120;background:#0f172a;color:#fff;border-radius:10px;padding:10px 16px;font-size:14.5px;max-width:calc(100vw - 32px);opacity:0;pointer-events:none;transition:opacity .15s;word-break:keep-all}#say.on{opacity:1}
+/* 검색어 강조 */
+mark.kw{background:#fde047;color:#1e293b;border-radius:3px;padding:0 1px}
+.hit{font-size:14px;color:#475569;margin-top:6px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}.hit b{color:#334155;margin-right:6px}
+@media(max-width:760px){#drwT{padding:10px 16px}#nwBar p,#miss p{flex-basis:100%}#nwBar .nb,#miss .nb{flex:1}}
+@media(prefers-reduced-motion:reduce){.job,#tip,.mh span,#mapAll,.drw,.dim,#say{transition:none}}
 </style>
 </head>
 <body>
@@ -381,6 +409,8 @@ footer .fct{display:block;margin-top:6px}footer .fct a{color:#1d4ed8;text-decora
 <div class="sech"><span class="sno">01</span><h2>모집 공고</h2><span class="cnt" id="fCnt">0건</span><small>공고 게시 후 접수 기간 안에 지원</small><span class="tools"><select id="sort" aria-label="정렬"><option value="dd">마감 임박순</option><option value="new">최신 수집순</option><option value="fit">AI 매칭순</option></select></span></div>
 <div class="ftabs" role="group" aria-label="지원 조건"><button type="button" id="tbJ"><span class="pc">지도사 자격으로 지원</span><span class="mo">지도사 자격</span><i id="nJ"></i></button><button type="button" id="tbE"><span class="pc">경력·자격 확인 필요</span><span class="mo">경력·확인 필요</span><i id="nE"></i></button></div>
 <p class="fnote" id="fNote"></p>
+<div id="miss" role="status" hidden></div>
+<div id="nwBar" hidden></div>
 <div class="feed" id="jobs"></div>
 <button class="more" id="jobsMore" type="button" hidden></button>
 <button class="more may" id="jobsMay" type="button" hidden></button>
@@ -431,7 +461,8 @@ footer .fct{display:block;margin-top:6px}footer .fct a{color:#1d4ed8;text-decora
 
 <div class="dim" id="dim"></div>
 <aside class="drw" id="drw" aria-hidden="true" aria-label="AI 공고 분석"><header><div id="drwHead"></div><button type="button" class="x" id="drwX" aria-label="닫기">×</button></header>
-<div class="bd" id="drwBody"></div><footer class="act"><a class="s2" id="drwOrg" href="#" hidden>기관 사이트 ↗</a><a class="p" id="drwGo" href="#">공고 원문 보기 ↗</a></footer></aside>
+<div id="drwT"><button type="button" class="nb" data-t="copy">공고 주소 복사</button></div><div class="bd" id="drwBody"></div><footer class="act"><a class="s2" id="drwOrg" href="#" hidden>기관 사이트 ↗</a><a class="p" id="drwGo" href="#">공고 원문 보기 ↗</a></footer></aside>
+<div id="tip" aria-hidden="true"></div><div id="say" role="status"></div>
 <script>
 {
 const P={"title": "경영·기술지도사 인력풀 등록 일정", "note": "2026 모집은 세미나 자료(2026.12.5) 기준 참고용. 2027 공고·등록 일정은 확인되는 대로 채움.", "telegram": "https://t.me/jidosa_notice", "groups": [{"name": "소상공인", "rows": [{"org": "희망리턴패키지", "url": "https://hope.sbiz.or.kr", "field": "사업정리컨설턴트", "cert": "경영", "desc": "폐업 예정 소상공인에게 세무·신고·철거 상담. 진입 1단계로 많이 추천", "w2026": "2.09~2.19", "note": "진입 1단계", "kw": ["사업정리컨설턴트", "사업정리 컨설턴트"], "u2026": "https://www.sbiz.or.kr/nhrp/main.do"}, {"field": "사업정리컨설턴트 연장", "cert": "경영", "desc": "기존 사업정리컨설턴트 연장등록", "w2026": "5.07~5.14", "u2026": "https://www.sbiz.or.kr/nhrp/main.do"}, {"field": "재도전교육 강사", "cert": "경영", "desc": "폐업 소상공인의 재창업·취업 전환 교육 강의", "w2026": "2.23~3.04", "note": "진입 2단계", "kw": ["재도전교육 강사", "재창업교육 강사"], "u2026": "https://www.sbiz.or.kr/nhrp/main.do"}, {"field": "재기사업화 전담PM", "cert": "경영", "desc": "진단 후 7개 업체 내외를 6~7개월 밀착 관리, 과제 점검·증빙 정산", "w2026": "1.20~1.30", "note": "※1", "kw": ["전담PM", "전담 PM"], "u2026": "https://www.sbiz.or.kr/nhrp/main.do"}, {"field": "전담PM 연장등록", "cert": "경영", "desc": "기존 재기사업화 전담PM 연장등록", "w2026": "1.14~1.30", "u2026": "https://www.sbiz.or.kr/nhrp/main.do"}, {"org": "지역신용보증재단", "url": "https://www.koreg.or.kr", "field": "소상공인 컨설턴트", "cert": "경영", "desc": "재단별로 재무·세무·마케팅 등 분야 컨설턴트 모집", "w2026": "재단별", "note": "진입 1단계", "kw": ["신용보증재단 컨설턴트", "소상공인 컨설턴트"], "region": "지역별", "fam": "지역신용보증재단"}, {"org": "서민금융진흥원", "url": "https://www.kinfa.or.kr", "field": "자영업 컨설턴트", "cert": "경영", "desc": "자영업자 현장 진단 2~3회, 2016~2025 누적 4만 건", "w2026": "2.19~2.26", "note": "진입 3단계", "kw": ["자영업 컨설턴트", "자영업컨설팅"], "u2026": "https://m.saramin.co.kr/job-search/view?rec_idx=53106973"}, {"org": "경남신용보증재단", "url": "https://dream.gnsinbo.or.kr", "field": "소상공인 컨설턴트", "cert": "공통", "desc": "경남 소상공인 대상 경영·온라인마케팅·메뉴개발 컨설팅 (2026년 32명 모집, 자격요건에 경영·기술지도사 명시)", "w2026": "1.05~1.16", "note": "진입 1단계", "kw": ["경남신용보증재단 컨설턴트"], "region": "경남", "u2026": "https://dream.gnsinbo.or.kr/bbs/board.php?bo_table=04_01&wr_id=138", "fam": "지역신용보증재단"}, {"org": "부산신용보증재단", "url": "https://www.busansinbo.or.kr", "field": "경영지도 외부전문가 (강사·컨설턴트)", "cert": "공통", "desc": "부산 소상공인 대상 교육·컨설팅 (자격요건에 경영·기술지도사 명시)", "w2026": "1.28~2.06", "note": "진입 1단계", "kw": ["부산신용보증재단 컨설턴트", "부산신용보증재단 강사 및 컨설턴트", "부산신용보증재단 소상공인 컨설턴트", "부산신용보증재단 경영지도 외부전문가", "부산신용보증재단 「경영지도 외부전문가」", "부산신용보증재단 외부전문가", "부산신용보증재단 컨설턴트 및 멘토", "부산신용보증재단 강사"], "region": "부산", "u2026": "https://www.busansinbo.or.kr/portal/board/post/view.do?bcIdx=565&mid=0301010000&idx=7809", "fam": "지역신용보증재단"}, {"org": "세종신용보증재단", "url": "https://www.sjsinbo.or.kr", "field": "소상공인 컨설턴트", "cert": "공통", "desc": "세종 소상공인 대상 현장 컨설팅 (경영·기술지도사 명시, 최근 3년 컨설팅 20건 이상)", "w2026": "2.02~2.13", "kw": ["세종신용보증재단 컨설턴트", "세종신용보증재단 강사 및 컨설턴트", "세종신용보증재단 소상공인 컨설턴트", "세종신용보증재단 경영지도 외부전문가", "세종신용보증재단 「경영지도 외부전문가」", "세종신용보증재단 외부전문가", "세종신용보증재단 컨설턴트 및 멘토", "세종신용보증재단 강사"], "region": "세종", "u2026": "https://www.sjsinbo.or.kr/sub0501/view/id/998", "fam": "지역신용보증재단"}, {"org": "대구신용보증재단", "url": "https://www.dgsinbo.or.kr", "field": "경영지도 외부전문가 (강사·컨설턴트)", "cert": "공통", "desc": "대구 소상공인 대상 교육·컨설팅 (경영·기술지도사 명시, 최근 3년 컨설팅 10건 또는 강의 5건 이상)", "w2026": "2.03~2.10", "kw": ["대구신용보증재단 컨설턴트", "대구신용보증재단 강사 및 컨설턴트", "대구신용보증재단 소상공인 컨설턴트", "대구신용보증재단 경영지도 외부전문가", "대구신용보증재단 「경영지도 외부전문가」", "대구신용보증재단 외부전문가", "대구신용보증재단 컨설턴트 및 멘토", "대구신용보증재단 강사"], "region": "대구", "u2026": "https://www.dgsinbo.or.kr/page/10065/10006.tc?pageDtlOrdrNo=1&boardMngNo=2&boardNo=84314&importUrl=/board/view.tc", "fam": "지역신용보증재단"}, {"org": "대전신용보증재단", "url": "https://www.sinbo.or.kr", "field": "소상공인 컨설턴트", "cert": "공통", "desc": "대전 소상공인 컨설팅 (지도사 자격만으로는 지원 불가, 분야별 실무경력 또는 컨설팅 실적 필요)", "w2026": "3.23~3.31", "kw": ["대전신용보증재단 컨설턴트", "대전신용보증재단 강사 및 컨설턴트", "대전신용보증재단 소상공인 컨설턴트", "대전신용보증재단 경영지도 외부전문가", "대전신용보증재단 「경영지도 외부전문가」", "대전신용보증재단 외부전문가", "대전신용보증재단 컨설턴트 및 멘토", "대전신용보증재단 강사"], "region": "대전", "u2026": "https://www.sinbo.or.kr/sub04_01_01/view/id/4438", "fam": "지역신용보증재단"}, {"org": "충남신용보증재단", "url": "https://www.cnsinbo.co.kr", "field": "컨설턴트·멘토", "cert": "공통", "desc": "충남 소상공인 대상 컨설팅 (자격요건에 경영·기술지도사 명시)", "w2026": "4.06~4.21", "note": "진입 1단계", "kw": ["충남신용보증재단 컨설턴트", "충남신용보증재단 강사 및 컨설턴트", "충남신용보증재단 소상공인 컨설턴트", "충남신용보증재단 경영지도 외부전문가", "충남신용보증재단 「경영지도 외부전문가」", "충남신용보증재단 외부전문가", "충남신용보증재단 컨설턴트 및 멘토", "충남신용보증재단 강사"], "region": "충남", "u2026": "https://www.cnsinbo.co.kr/boardCnts/view.do?boardID=134&boardSeq=33753&lev=0", "fam": "지역신용보증재단"}, {"org": "인천신용보증재단", "url": "https://www.icsinbo.or.kr", "field": "소상공인종합지원센터 강사·컨설턴트", "cert": "경영", "desc": "인천 소상공인 교육·컨설팅 (경영지도사 명시, 분야별 컨설팅 실적 필요, 활동기간 2026년 말까지)", "last": {"y": 2025, "w": "1.03~1.13"}, "kw": ["인천신용보증재단 컨설턴트", "인천신용보증재단 강사 및 컨설턴트", "인천신용보증재단 소상공인 컨설턴트", "인천신용보증재단 경영지도 외부전문가", "인천신용보증재단 「경영지도 외부전문가」", "인천신용보증재단 외부전문가", "인천신용보증재단 컨설턴트 및 멘토", "인천신용보증재단 강사"], "region": "인천", "fam": "지역신용보증재단"}, {"org": "신용보증재단중앙회", "url": "https://www.koreg.or.kr", "field": "재창업 교육 강사·컨설턴트", "cert": "공통", "desc": "희망리턴패키지 재창업 교육·컨설팅 (경영·기술지도사 명시, 최근 강의·컨설팅 실적 필요)", "last": {"y": 2025, "w": "3.17~3.31"}, "kw": ["신용보증재단중앙회 컨설턴트", "신용보증재단중앙회 강사 및 컨설턴트", "신용보증재단중앙회 소상공인 컨설턴트", "신용보증재단중앙회 경영지도 외부전문가", "신용보증재단중앙회 「경영지도 외부전문가」", "신용보증재단중앙회 외부전문가", "신용보증재단중앙회 컨설턴트 및 멘토", "신용보증재단중앙회 강사", "신용보증재단중앙회 재창업 교육", "신용보증재단중앙회 재기 컨설턴트"], "region": "전국", "u2026": "https://www.gwsinbo.or.kr/board/board_view.php?board_name=notice&view_id=726"}, {"org": "전남신용보증재단", "url": "https://www.jnsinbo.or.kr", "field": "컨설턴트", "cert": "공통", "desc": "전남 소상공인 컨설팅 (경영·기술지도사 명시, 실무 3년 이상)", "last": {"y": 2024, "w": "10.29~11.15"}, "kw": ["전남신용보증재단 컨설턴트", "전남신용보증재단 강사 및 컨설턴트", "전남신용보증재단 소상공인 컨설턴트", "전남신용보증재단 경영지도 외부전문가", "전남신용보증재단 「경영지도 외부전문가」", "전남신용보증재단 외부전문가", "전남신용보증재단 컨설턴트 및 멘토", "전남신용보증재단 강사"], "region": "전남", "u2026": "https://www.jnsinbo.or.kr/jnsinbo/Board/7711/detailView.do", "fam": "지역신용보증재단"}]}, {"name": "중소기업", "rows": [{"org": "중진공", "url": "https://www.kosmes.or.kr", "field": "구조혁신 컨설턴트", "cert": "경영", "desc": "구조혁신지원사업 690개사 컨설팅, 경력·전문분야 공개 후 기업과 매칭", "w2026": "5.14~5.27", "note": "신규 B등급", "kw": ["구조혁신", "중진공 컨설턴트"], "u2026": "https://kosmes.or.kr/3t/portal/Main"}, {"org": "혁신바우처", "url": "https://www.mssmiv.com", "field": "공급기업", "cert": "공통", "desc": "컨설팅·기술지원·마케팅 분야 공급기업 등록 후 수요기업과 매칭", "w2026": "3.12~3.23", "kw": ["혁신바우처 공급기업", "바우처 공급기업"], "note": "추가모집 기준. 정기 모집은 전년도 11월(2025년 11.03~11.18)", "u2026": "http://www.korsca.kr/m/sub/sub04_01.php?mNum=4&sNum=1&boardid=notice&mode=view&idx=1814"}, {"org": "스마트공장", "url": "https://www.smart-factory.kr", "field": "AI·DX 진단", "cert": "기술", "desc": "공급기업(SI) 중심, 경영지도사는 AI·디지털 전환 진단·로드맵 포지션", "kw": ["스마트공장 공급기업", "스마트공장 전문가", "스마트제조 전문가"]}, {"org": "경북경제진흥원", "url": "https://www.gepa.kr", "field": "소상공인 컨설턴트 (새바람체인지업)", "cert": "공통", "desc": "경북 소상공인 점포 맞춤형 컨설팅 (경영·기술지도사 명시, 최근 5년 컨설팅 20건 또는 80시간 이상)", "region": "경북", "w2026": "5.06~5.18", "kw": ["새바람체인지업 컨설턴트"], "u2026": "https://www.gepa.kr/?page_id=51&vid=778"}, {"org": "중기부 비즈니스지원단", "url": "https://www.bizinfo.go.kr", "field": "현장클리닉 전문가", "cert": "공통", "desc": "지방중소벤처기업청 소속, 기업을 직접 찾아가 경영·기술 애로를 해결 (클리닉위원에 경영·기술지도사 명시, 2025 사례: 의성 2개 업체 6회)", "kw": ["비즈니스지원단", "비즈니스 지원단", "현장클리닉"], "region": "지역별"}, {"field": "상담 전문위원", "cert": "공통", "desc": "비즈니스지원단 상담·자문 전문위원 (경영지도사 등 자격 보유자)", "kw": ["비즈니스지원단 전문위원", "상담 전문위원"]}, {"org": "한국표준협회", "url": "https://www.ksa.or.kr", "field": "스마트공장 수준확인 심사원 (경력으로 가능)", "cert": "공통", "desc": "스마트공장 수준확인 심사 (지도사 자격 기재 없음, 경력으로 지원. 최근 3년 스마트공장 실무·컨설팅·현장지도 실적과 관련 학위·경력 또는 특급기술자 필요, 선발 후 교육·시험과 심사 참관)", "w2026": "4.06~4.17", "kw": ["수준확인 신규심사원", "스마트공장 수준확인 심사원"], "u2026": "https://ksa.or.kr/bbs/ksa_kr/190/1590182/artclView.do"}]}, {"name": "창업", "rows": [{"org": "K-Startup", "url": "https://www.k-startup.go.kr", "field": "평가위원 (신산업·시장전문가 예비위원)", "cert": "공통", "desc": "창업진흥원 창업지원사업 평가·심의 위원 후보단 등록. 자격에 경영·기술지도사 포함. K-Startup 로그인 → 사업신청관리 → 예비위원신청", "note": "등록 자격은 12.31까지, 다음 해 활동하려면 매년 재신청", "kw": ["창업 평가위원", "평가위원 모집", "예비위원", "시장전문가"], "w2026": "11.05~12.11", "u2026": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179698"}, {"field": "교육전담 운영사", "cert": "경영", "desc": "창업성공패키지 교육전담 운영사 (법인·기관 단위)", "w2026": "4.6~4.15", "note": "기관 단위", "kw": ["교육전담 운영사", "교육전담운영사"], "u2026": "https://www.venturesquare.net/announcement/1074033"}, {"field": "지역특화 운영사", "cert": "경영", "desc": "지역특화 운영사 (법인·기관 단위)", "w2026": "1.28~2.06", "note": "기관 단위", "kw": ["지역특화 운영사"], "u2026": "https://www.venturesquare.net/announcement/1035818"}]}, {"name": "지역 기관", "rows": [{"org": "경기테크노파크", "url": "https://www.gtp.or.kr", "region": "경기", "fam": "테크노파크", "field": "기술닥터", "cert": "기술", "desc": "경기도 중소 제조기업의 현장 기술 애로 자문 (기술지도사 명시, 근무경력 1년 이상)", "w2026": "12.07~12.17", "kw": ["경기테크노파크 기술닥터", "기술닥터사업 기술닥터 모집"], "u2026": "https://www.gtp.or.kr/web/bbs/noticeView.jsp?gubun=expert&no=29909"}, {"org": "울산테크노파크", "url": "https://www.utp.or.kr", "region": "울산", "fam": "테크노파크", "field": "기술닥터 (기술·비기술 분야)", "cert": "공통", "desc": "울산 기업 애로 자문 (경영·기술지도사 명시, 울산 소재 사업장·직장 또는 거주자)", "last": {"y": 2024, "w": "3.01~3.29"}, "kw": ["울산테크노파크 기술닥터"], "u2026": ""}, {"org": "강원테크노파크", "url": "https://www.gwtp.or.kr", "region": "강원", "fam": "테크노파크", "field": "기술닥터 (전문가)", "cert": "공통", "desc": "강원 중소기업 현장 방문 1:1 기술 애로 자문 (경영·기술지도사 명시, 강원 주력산업 분야)", "w2026": "5.06~5.27", "kw": ["강원테크노파크 기술닥터", "기술닥터(전문가) 모집공고"], "u2026": "https://www.gwtp.or.kr/gwtp/bbsNew_view.php?bbs_data=aWR4PTI5ODUmc3RhcnRQYWdlPSZsaXN0Tm89JnRhYmxlPWNzX2Jic19kYXRhX25ldyZjb2RlPXN1YjAxYiZzZWFyY2hfaXRlbT0mc2VhcmNoX29yZGVyPSZ1cmw9c3ViMDFiJmtleXZhbHVlPXN1YjAxJmJic19tYWxuYW1lPQ%3D%3D%7C%7C"}]}, {"name": "기타", "rows": [{"field": "컨설팅 그룹 (외부 컨설턴트)", "cert": "공통", "desc": "중소기업 대상 ESG·해외진출·투자유치·온라인마케팅 컨설팅 (경영·기술지도사 + 컨설팅 경력 5년 이상)", "last": {"y": 2024, "w": "8.30~9.13"}, "kw": ["신용보증기금 컨설팅 그룹", "「신용보증기금 컨설팅 그룹」"], "u2026": "https://www.kodit.or.kr/kodit/na/ntt/selectNttInfo.do?mi=2638&bbsId=148&nttSn=2574761", "org": "신용보증기금", "url": "https://www.kodit.co.kr"}, {"org": "장애인기업센터", "url": "https://www.debc.or.kr", "field": "창업 컨설팅", "cert": "공통", "desc": "장애인 예비창업자·창업기업 1:1 컨설팅 (경영·기술지도사 명시, 최근 3년 컨설팅 5건 이상, 위촉 2년)", "w2026": "7.27~8.07", "u2026": "https://start.debc.or.kr/notice/specialMemberApply/periodNotice.do?no=2"}, {"org": "장애인기업종합지원센터", "url": "https://www.debc.or.kr", "field": "장애인기업 확인 전문평가위원", "cert": "공통", "desc": "장애인기업 확인 현장 실사 (경영·기술지도사 명시, 해당 업무 5년 이상. 2027년 전국 89명, 임기 2년)", "w2026": "12.07~12.17", "kw": ["장애인기업 확인 전문평가위원"], "u2026": "https://www.debc.or.kr/cop/bbs/selectBoardArticle.do?bbsId=BIZ_PBANC_BBS&nttId=90570"}]}], "memo": ["※1 전담PM: e나라도움 「공공·민간 보조사업자 과정」 이수 필수, 전년 평가 C등급은 접수 불가", "※2 ISO 심사원 경로: KSA 교육(5일·35시간) → 필기 → 심사원(보) 등록 → 심사 참관 → 인증기관 계약. 경영지도사 +1 자격"], "refs": [{"name": "기업마당", "url": "https://www.bizinfo.go.kr", "desc": "지원사업 공고 통합 검색 (모집 공고 자동 수집 대상)", "use": "공고 일정 확인", "grp": "공고 찾기", "line": "정부 지원사업 공고 통합 검색"}, {"name": "전략기술로드맵", "url": "https://smroadmap.smtech.go.kr", "desc": "13개 분야 유망 품목·기술", "use": "R&D 기획·사업계획서", "grp": "컨설팅 자료", "line": "13개 분야 유망 품목·기술, R&D 기획·사업계획서"}, {"name": "e나라도움", "url": "https://www.gosims.go.kr", "desc": "보조금 집행·정산, 교육", "use": "PM 필수 교육", "grp": "교육·등록", "line": "보조사업 집행·정산, 전담PM 필수 교육"}, {"name": "소상공인365", "url": "https://bigdata.sbiz.or.kr", "desc": "상권·업종 통계", "use": "소상공인 진단", "grp": "컨설팅 자료", "line": "상권·업종 통계, 소상공인 진단"}, {"name": "KOSIS 국가통계포털", "url": "https://kosis.kr", "desc": "국가 통계", "use": "산업 자료", "grp": "컨설팅 자료", "line": "산업·지역 통계 자료"}, {"name": "K-Startup", "url": "https://www.k-startup.go.kr", "desc": "창업 지원사업 공고, 평가위원 후보단 모집", "use": "공고 확인", "grp": "공고 찾기", "line": "창업 지원사업 공고·평가위원 후보단"}, {"name": "한국경영기술지도사회", "url": "https://www.kmtca.or.kr", "desc": "지도사 대상 컨설팅·인력 모집 공지", "use": "공고 확인", "grp": "공고 찾기", "line": "지도사 대상 컨설팅·인력 모집 공지"}, {"name": "KSA 한국표준협회", "url": "https://www.ksa.or.kr", "desc": "ISO 심사원 양성 교육", "use": "ISO 심사원 준비", "grp": "교육·등록", "line": "ISO 심사원 양성 교육"}, {"name": "IRIS 범부처통합연구지원", "url": "https://www.iris.go.kr", "desc": "국가 R&D 평가위원 후보단 등록", "use": "평가위원 등록", "grp": "교육·등록", "line": "국가 R&D 평가위원 후보단 등록"}]};
@@ -492,7 +523,21 @@ const isFav=id=>fav.includes(id);
 const rid=r=>'r:'+r.org.name+'|'+r.field;
 const inReg=rg=>!myReg||!rg||rg==='전국'||rg==='지역별'||rg===myReg||(rg==='전남광주'&&(myReg==='전남'||myReg==='광주'));
 const inCert=r=>!myCert||!r||!r.cert||r.cert==='공통'||r.cert===myCert;
-const isNew=x=>{const f=ymd(x.first_seen);return f&&days(f)>=-2};
+const keyOf=x=>x.k||x.link,idOf=x=>x.id||(poolOf(x)?rid(poolOf(x)):x.k),ALL=()=>LA.concat(MAY),byK=k=>ALL().find(x=>keyOf(x)===k);
+// 새로 올라온 공고: 지난 방문까지 목록에 있던 공고 번호를 기기에 저장해 비교함. 첫 방문이거나 저장이 막힌 기기에서는 표시하지 않음
+// seen 지난 방문까지 본 번호 · list 이번 방문에 실린 번호 · read 열어 본 번호 · day 방문일 · prev 지난 방문일
+const readNews=()=>{let o={};try{o=JSON.parse(load('news','{}'))||{}}catch(_){}
+const arr=v=>Array.isArray(v)?v.filter(s=>typeof s==='string'):[],dy=v=>typeof v==='string'&&ymd(v)?v:'';return{seen:arr(o.seen),list:arr(o.list),read:arr(o.read),day:dy(o.day),prev:dy(o.prev)}};
+const NEWS=(()=>{const n=readNews(),first=!n.day,t=`${T0.getFullYear()}-${String(T0.getMonth()+1).padStart(2,'0')}-${String(T0.getDate()).padStart(2,'0')}`,now=ALL().filter(x=>x.id).map(x=>x.id);
+if(n.day!==t){if(n.day){const l=new Set(n.list);n.seen=n.seen.filter(i=>!l.has(i)).concat(n.list).slice(-2000);n.prev=n.day;n.list=[]}n.read=[];n.day=t}
+// 첫 방문 날에는 처음 본 목록을 그대로 두어, 그 뒤에 올라온 공고를 다음 방문 때 알림
+if(first||n.prev)n.list=[...new Set(n.list.concat(now))];
+store('news',JSON.stringify(n));return n})();
+const seenId=new Set(NEWS.seen),readId=new Set(NEWS.read),
+// 다른 창이 그사이에 남긴 기록을 덮어쓰지 않도록, 저장된 내용을 다시 읽어 확인한 번호만 더함
+saveNews=(k,ids)=>{const n=readNews();n[k]=[...new Set(n[k].concat(ids))];store('news',JSON.stringify(n))};
+const fresh=x=>!!NEWS.prev&&!!x.id&&!seenId.has(x.id),unread=x=>fresh(x)&&!readId.has(x.id);
+const isNew=x=>{if(NEWS.prev)return fresh(x);const f=ymd(x.first_seen);return f&&days(f)>=-2};
 
 // expected openings from last year's (2026) windows
 // soon = expected later, wait = last year's opening passed with no notice yet, miss = a month past that (treated as not held), open = inside last year's window now
@@ -556,7 +601,7 @@ const noEnd=x=>x.dd===null&&!x.always&&!x.pool;
 const QF={'지도사 가능':['qok','지도사 가능','ok'],'경력으로 가능':['qexp','경력으로 가능','exp'],'기관 재량':['qmay','기관 재량',''],'자격 미확인':['qunk','자격 미확인 · 공고문 확인','unk']};
 const noFit=x=>x.ai&&x.ai.qual_fit&&!['지도사 가능','경력으로 가능'].includes(x.ai.qual_fit); // 기관 재량·미확인: % 대신 판정만
 const fitOf=x=>x.ai?(myCert==='경영'?x.ai.fit_mgmt:myCert==='기술'?x.ai.fit_tech:Math.max(x.ai.fit_mgmt,x.ai.fit_tech)):null;
-const drawFeed=()=>{const allP=pick(),cJ=allP.filter(inJ).length,cE=allP.length-cJ,list=allP.filter(x=>inJ(x)===(tab==='J')),vis=list.slice(0,shown),nE=list.filter(noEnd).length,n1=vis.findIndex(noEnd);
+const drawCards=()=>{const allP=pick(),cJ=allP.filter(inJ).length,cE=allP.length-cJ,list=allP.filter(x=>inJ(x)===(tab==='J')),vis=list.slice(0,shown),nE=list.filter(noEnd).length,n1=vis.findIndex(noEnd);
 $('fCnt').textContent=allP.length+'건';$('nJ').textContent=cJ;$('nE').textContent=cE;$('tbJ').setAttribute('aria-pressed',tab==='J');$('tbE').setAttribute('aria-pressed',tab==='E');
 $('fNote').textContent=tab==='J'?'지도사 자격으로 지원할 수 있는 공고입니다. 일부는 경력 연수도 요구합니다.':'해당 분야 경력이 필요하거나 지원자격을 원문에서 확인해야 하는 공고입니다.';
 $('jobsMore').hidden=list.length<=shown;$('jobsMore').textContent=`더 보기 (${list.length-shown}건 더)`;
@@ -568,6 +613,35 @@ const g=[x.pool?'<b>수집 공고 없음 · 인력풀 표 기준</b>':'',tag,fit
 return (i===n1?`<h3 class="neh">마감일 미확인 ${nE}건<small>접수 여부를 원문에서 확인하시기 바랍니다. 수집 후 30일이 지나면 목록에서 제외됩니다.</small></h3>`:'')+`<article class="job" data-k="${esc(x.k||x.link)}" title="눌러서 상세 보기"><div class="mdl${x.dd===null?(x.always?'':' no'):x.dd<=7?' hot':''}">${dl[0]}<small>${dl[1]}</small></div>
 <div class="jt"><div class="o">${esc(x.agency||'기업마당 공고')} · ${esc(x.region||'전국')}</div><h3><button type="button" class="jo" aria-haspopup="dialog">${esc(x.title)}</button></h3><div class="g">${g}</div></div>
 <div class="js">${star('n:'+(x.k||x.link))}${x.notice||x.link?`<a class="og" href="${esc(x.notice||x.link)}">${x.pool&&!x.notice?'기관 사이트':'공고 원문'} ↗</a>`:''}</div></article>`}).join('')||((tab==='J'?cE:cJ)?`<div class="empty"><h3>이 조건의 공고는 다른 탭에 있습니다</h3><div class="em-act"><button type="button" class="em-b p" id="goOther">${tab==='J'?'경력·자격 확인 필요':'지도사 자격으로 지원'} ${tab==='J'?cE:cJ}건 보기</button></div></div>`:emptyBox())};
+// 새 공고 안내 줄: 선택한 지역 안에서 셈
+const drawNew=()=>{const n=(showMay?ALL():LA).filter(x=>fresh(x)&&inReg(x.region)&&inCert(poolOf(x))),left=n.filter(unread).length,b=$('nwBar');b.hidden=!n.length;
+b.innerHTML=n.length?`<p><b>지난 방문(${kd(ymd(NEWS.prev))}) 이후 새로 올라온 공고 ${n.length}건</b>${left<n.length?` · 열어 보지 않은 공고 ${left}건`:''}</p><button type="button" class="nb" data-nw="see">${fst==='new'?'전체 공고 보기':'새 공고만 보기'}</button><button type="button" class="nb" data-nw="ok">모두 확인</button>`:'';return n};
+// 검색어 강조: 검색과 똑같이 띄어쓰기와 대소문자를 구분하지 않음
+const kwRe=()=>kw?new RegExp([...kw].map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*'),'gi'):null;
+const paint=(el,re)=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),T=[];while(w.nextNode())T.push(w.currentNode);
+T.forEach(s=>{const v=s.data,f=document.createDocumentFragment();let p=0;for(const m of v.matchAll(re)){const k=document.createElement('mark');k.className='kw';k.textContent=m[0];f.append(v.slice(p,m.index),k);p=m.index+m[0].length}if(p){f.append(v.slice(p));s.replaceWith(f)}})};
+// 제목과 기관 이름이 아닌 곳에서 찾은 공고는 찾은 부분을 한 줄로 보여 줌
+const foundAt=(x,re)=>{const p=poolOf(x),a=x.ai;for(const[n,v]of[['인력풀 분야',p&&p.org.name+' · '+p.field],['모집 대상',a&&a.target],['자격 요건',a&&a.qual],...(a?a.summary.map(s=>['AI 요약',s]):[])]){const m=v&&[...v.matchAll(re)][0];if(!m)continue;
+const s=Math.max(0,m.index-22),e=Math.min(v.length,m.index+m[0].length+34);return[n,(s?'…':'')+v.slice(s,e).replace(/\s+/g,' ')+(e<v.length?'…':'')]}return null};
+const addMarks=()=>{const re=kwRe();document.querySelectorAll('#jobs>.job[data-k]').forEach(j=>{const x=byK(j.dataset.k);if(!x)return;if(unread(x))j.querySelector('.g').insertAdjacentHTML('afterbegin','<b class="nw">새 공고</b>');if(!re)return;
+paint(j.querySelector('.o'),re);paint(j.querySelector('.jo'),re);const h=nos(x.title+(x.agency||'')).includes(kw)?null:foundAt(x,re);
+if(h){const d=document.createElement('div');d.className='hit';d.innerHTML=`<b>${h[0]}</b><span>${esc(h[1])}</span>`;paint(d.lastChild,re);j.querySelector('.jt').append(d)}})};
+// 목록 전환: 남는 공고는 제자리로 옮겨 가고, 새로 나오는 공고는 나타나고, 빠지는 공고는 흐려짐
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),unlink=()=>{$('jobs').classList.remove('linked');document.querySelectorAll('.lk1').forEach(e=>e.classList.remove('lk1'))};
+const drawFeed=()=>{unlink();const J=$('jobs'),cards=()=>[...J.querySelectorAll(':scope>.job[data-k]')],top=J.getBoundingClientRect().top,keep=J.querySelector('.ghosts');
+const old=calm.matches?null:new Map(cards().map(j=>{const b=j.getBoundingClientRect();return[j.dataset.k,{j,y:b.top-top,h:b.height,o:+getComputedStyle(j).opacity}]}));
+drawCards();drawNew();addMarks();if(!old||!old.size)return;
+const E={duration:220,easing:'cubic-bezier(.2,.7,.2,1)'},t1=J.getBoundingClientRect().top;
+cards().forEach(j=>{const o=old.get(j.dataset.k);old.delete(j.dataset.k);if(!o){j.animate([{opacity:0},{opacity:1}],{...E,delay:60,fill:'backwards'});return}
+const d=o.y-(j.getBoundingClientRect().top-t1);if(Math.abs(d)>1)j.animate([{transform:`translateY(${d}px)`},{transform:'none'}],E)});
+if(keep)[...keep.children].forEach(g=>{if(cards().some(j=>j.dataset.k===g.dataset.g))g.remove()});
+const G=keep||document.createElement('div');G.className='ghosts';G.setAttribute('aria-hidden','true');G.inert=true;
+old.forEach(({j,y,h,o})=>{if(o<.5)return;j.dataset.g=j.dataset.k;j.removeAttribute('data-k');j.removeAttribute('title');j.style.cssText=`top:${y}px;height:${h}px`;G.append(j);j.animate([{opacity:1},{opacity:0}],{duration:160,easing:'ease-out',fill:'forwards'});setTimeout(()=>{j.remove();if(!G.children.length)G.remove()},180)});
+if(G.children.length)J.append(G)};
+$('nwBar').addEventListener('click',e=>{const b=e.target.closest('[data-nw]');if(!b)return;const ok=b.dataset.nw==='ok';const n=drawNew();if(ok){n.forEach(x=>seenId.add(x.id));saveNews('seen',n.map(x=>x.id))}
+if(!ok||fst==='new'){fst=fst==='new'?'all':'new';shown=STEP()}
+// 안내한 공고가 모두 나오도록 검색어와 종류 선택을 풀고, 다른 탭에만 있으면 탭을 바꿈
+if(!ok&&fst==='new'){kw='';$('q').value='';keepH($('jobs'),'');cat='all';if(!n.some(x=>inJ(x)===(tab==='J')))tab=tab==='J'?'E':'J'}drawChips();drawFeed();if(ok)$('fSt').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true})});
 const setTab=v=>{if(v===tab)return;tab=v;shown=STEP();drawFeed()};
 $('tbJ').addEventListener('click',()=>setTab('J'));$('tbE').addEventListener('click',()=>setTab('E'));
 document.addEventListener('click',e=>{if(e.target.closest('#goOther')){setTab(tab==='J'?'E':'J');$(tab==='J'?'tbJ':'tbE').focus()}});
@@ -595,7 +669,7 @@ $('mapAll').innerHTML=`<span>전국 대상 공고</span><b>${live.filter(x=>!x.r
 // 지역을 다시 누르면 해제. 그 지역 공고가 다른 탭에만 있으면 탭을 바꿈
 const pickReg=n=>{const s=$('reg');s.value=myReg===n?'':n;s.dispatchEvent(new Event('change',{bubbles:true}));if(!myReg)return;
 const own=pick().filter(ofReg(n));if(own.length&&!own.some(x=>inJ(x)===(tab==='J')))setTab(tab==='J'?'E':'J');
-if(innerWidth<=1000)$('feed').scrollIntoView({behavior:'smooth'})};
+if(innerWidth<=1000)$('feed').scrollIntoView({behavior:calm.matches?'auto':'smooth'})};
 $('mapAll').addEventListener('click',()=>pickReg(myReg));
 $('kmap').addEventListener('click',e=>{const p=e.target.closest('[data-n]');if(p)pickReg(p.dataset.n)});
 $('kmap').addEventListener('keydown',e=>{const p=e.target.closest('[data-n]');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickReg(p.dataset.n);$('kmap').querySelector(`path[data-n="${p.dataset.n}"]`).focus()}});
@@ -639,7 +713,7 @@ const drawAll=()=>{drawChips();drawKpi();drawFeed();drawSide();drawMap();drawTbl
 // events
 $('fSt').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;fst=b.dataset.v;shown=STEP();drawChips();drawFeed()});
 $('fCat').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.v;shown=STEP();drawChips();drawFeed()});
-document.querySelectorAll('.kpi[data-k]').forEach(b=>b.addEventListener('click',()=>{fst=b.dataset.k;shown=STEP();drawChips();drawFeed();$('feed').scrollIntoView({behavior:'smooth'})}));
+document.querySelectorAll('.kpi[data-k]').forEach(b=>b.addEventListener('click',()=>{fst=b.dataset.k;shown=STEP();drawChips();drawFeed();$('feed').scrollIntoView({behavior:calm.matches?'auto':'smooth'})}));
 $('reg').innerHTML+=RG.map(r=>`<option${r===myReg?' selected':''}>${r}</option>`).join('');
 $('reg').addEventListener('change',e=>{myReg=e.target.value;store('region',myReg);shown=STEP();drawAll()});
 $('sort').addEventListener('change',e=>{sort=e.target.value;drawFeed()});
@@ -666,7 +740,7 @@ const fitQ=()=>{$('q').placeholder=MQ.matches?'공고명·기관·분야 검색'
 MQ.addEventListener('change',()=>{fitQ();shown=Math.max(shown,STEP());['jobs','tbl'].forEach(i=>keepH($(i),''));drawAll()});
 document.querySelectorAll('.acc').forEach(b=>b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.lastElementChild.textContent=o?'▴':'▾'}));
 // 버튼을 누르면 목록을 새로 그리므로, 키보드로 쓰던 위치(포커스)를 같은 버튼으로 되돌림
-let fk=null;document.addEventListener('click',e=>{const b=e.target.closest('[data-v],[data-grp],[data-fam],.fv[data-id]');const a=b&&['data-v','data-grp','data-fam','data-id'].find(k=>b.hasAttribute(k));fk=b?[b.parentElement.closest('[id]').id,a,b.getAttribute(a)]:null},true);
+let fk=null;document.addEventListener('click',e=>{const b=e.target.closest('[data-v],[data-grp],[data-fam],[data-nw],.fv[data-id]');const a=b&&['data-v','data-grp','data-fam','data-nw','data-id'].find(k=>b.hasAttribute(k));fk=b?[b.parentElement.closest('[id]').id,a,b.getAttribute(a)]:null},true);
 document.addEventListener('click',()=>{if(!fk||document.activeElement!==document.body)return;const b=[...$(fk[0]).querySelectorAll(`[${fk[1]}]`)].find(x=>x.getAttribute(fk[1])===fk[2]);if(b)b.focus({preventScroll:true})});
 drawAll();
 $('srcSum').textContent=`공공기관·지원기관 게시판 ${BOARDS}곳을 하루 한 번 확인 · 마지막 확인 ${BUILT?BUILT.slice(5).replace('-','.'):'—'}`;
@@ -699,12 +773,76 @@ ${a.qual_quote?`<div class="qq"><b>📄 지원자격 · ${a.text_src==='jobalio'
 <dl><dt>접수기간</dt><dd>${st?md2(st)+' ~ ':''}${x.e?`${md2(x.e)}(${wd(x.e)}) 마감`:x.always?'상시 모집 · 마감 시 별도 안내':'<span class="noend">마감일 미확인 · 원문 확인 필요</span>'}</dd><dt>모집 대상</dt><dd>${esc(a.target)}</dd>${a.qual_quote?'':`<dt>자격 요건</dt><dd>${hlJ(a.qual)} <small class="m">(AI 정리 · 원문에서 자격 문단을 찾지 못함)</small></dd>`}<dt>접수 방법</dt><dd>${esc(a.method)}</dd><dt>제출 서류</dt><dd>${a.docs.length?`<ul>${a.docs.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:'원문 확인'}</dd></dl>
 <p class="note">AI 가 ${a.text_src==='jobalio'?'잡알리오 등록 내용':'공고 본문'}을 읽고 정리한 내용입니다. 지원 전 원문을 꼭 확인하세요.</p>`;
 // pool-table item: 공고 원문 when the row has the notice address (u2026), 기관 사이트 beside it
-const go=x.pool?(x.notice||x.link):x.link;$('drwGo').href=go||'#';$('drwGo').hidden=!go;$('drwGo').textContent=x.pool&&!x.notice?'기관 사이트 ↗':'공고 원문 보기 ↗';$('drwOrg').hidden=x.pool?!(x.notice&&x.link):!(r&&r.org.url);if(r&&r.org.url)$('drwOrg').href=r.org.url;$('dim').classList.add('on');$('drw').classList.add('on');$('drw').setAttribute('aria-hidden','false');$('drwX').focus()};
-const closeAI=()=>{if(!$('drw').classList.contains('on'))return;const b=[...document.querySelectorAll('.job[data-k]')].find(c=>c.dataset.k===aiK);if(b)b.querySelector('.jo').focus({preventScroll:true});$('dim').classList.remove('on');$('drw').classList.remove('on');$('drw').setAttribute('aria-hidden','true')};
+const go=x.pool?(x.notice||x.link):x.link;$('drwGo').href=go||'#';$('drwGo').hidden=!go;$('drwGo').textContent=x.pool&&!x.notice?'기관 사이트 ↗':'공고 원문 보기 ↗';$('drwOrg').hidden=x.pool?!(x.notice&&x.link):!(r&&r.org.url);if(r&&r.org.url)$('drwOrg').href=r.org.url;$('dim').classList.add('on');$('drw').classList.add('on');$('drw').setAttribute('aria-hidden','false');$('drwX').focus();onOpened(x)};
+let endDrag=()=>{};const closeAI=()=>{if(!$('drw').classList.contains('on'))return;endDrag();const b=[...document.querySelectorAll('.job[data-k]')].find(c=>c.dataset.k===aiK);(b?b.querySelector('.jo'):$(tab==='J'?'tbJ':'tbE')).focus({preventScroll:true});$('dim').classList.remove('on');$('drw').classList.remove('on');$('drw').setAttribute('aria-hidden','true');onClosed()};
 // click anywhere on a notice card opens the panel, except its links and buttons (관심, 원문)
 document.addEventListener('click',e=>{if(e.target.closest('a,button:not(.jo)'))return;const c=e.target.closest('.job[data-k]');if(c)openAI(c.dataset.k)});
 $('dim').addEventListener('click',closeAI);$('drwX').addEventListener('click',closeAI);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAI();});
+// 상세 창의 주소와 방문 기록: 창을 열면 주소 끝에 #n=공고 번호가 붙고, 뒤로 가기를 누르면 창만 닫힘
+// moving: 뒤로 가기나 주소 때문에 열고 닫는 중(기록을 더 남기지 않음) · going: 창을 닫고 기록을 되돌리는 중(잠깐 뒤에 끝남)
+let moving=false,going=false,next=null,goT,inStep=false;
+const listUrl=()=>location.pathname+location.search,hashOf=x=>'#n='+encodeURIComponent(idOf(x));
+const idIn=()=>{const m=location.hash.match(/^#n=(.+)$/);if(!m)return'';try{return decodeURIComponent(m[1])}catch(_){return m[1]}};
+// 공고 주소는 목록 바로 위에 한 칸만 쌓음. 이미 공고 주소에 있으면 그 자리를 바꿔 씀. inStep = 지금 자리가 그렇게 쌓은 칸인지
+const addStep=x=>{const n=idOf(x),u=listUrl()+hashOf(x);if(idIn())history.replaceState(history.state&&history.state.n?{n}:null,'',u);else history.pushState({n},'',u);inStep=!!(history.state&&history.state.n)};
+const stepDone=()=>{clearTimeout(goT);going=false;const x=next;next=null;return x};
+// 브라우저가 되돌아가지 않으면 1초 뒤에 주소만 바로잡음
+const goBack=(x,n=1)=>{going=true;next=x;clearTimeout(goT);goT=setTimeout(()=>{const y=stepDone();if(y)addStep(y);else if(idIn())history.replaceState(null,'',listUrl())},1000);n>1?history.go(-n):history.back()};
+function onOpened(x){$('miss').hidden=true;if(going)next=x;else if(!moving)addStep(x);
+if(unread(x)){readId.add(x.id);saveNews('read',[x.id]);drawNew();[...document.querySelectorAll('#jobs>.job[data-k]')].find(j=>j.dataset.k===keyOf(x))?.querySelector('.nw')?.remove()}
+const re=kwRe();if(re){paint($('drwHead'),re);paint($('drwBody'),re)}}
+function onClosed(){if(moving)return;if(going){next=null;return}if(history.state&&history.state.n)goBack(null);else if(idIn())history.replaceState(null,'',listUrl())}
+const quietly=f=>{moving=true;try{f()}finally{moving=false}};
+// 주소에 적힌 공고 열기. 마감되었거나 없는 공고는 목록 위에 안내
+const openId=id=>{const x=ALL().find(y=>idOf(y)===id);if(x){if(isMay(x)&&!showMay)$('jobsMay').click();setTab(inJ(x)?'J':'E');quietly(()=>openAI(keyOf(x)));return}
+quietly(closeAI);history.replaceState(null,'',listUrl());const o=F.find(y=>y.id===id),e=o&&ymd(o.end);
+$('miss').innerHTML=`<p>${o?`<b>${esc(o.title)}</b><br>${e&&e<T0?`${kd(e)}에 마감된 공고입니다.`:'현재 목록에서 제외된 공고입니다.'}`:'<b>주소에 해당하는 공고를 찾을 수 없습니다.</b><br>마감 후 목록에서 제외되었을 수 있습니다.'}</p>${o&&o.link?`<a class="nb" href="${esc(o.link)}">공고 원문 ↗</a>`:''}<button type="button" class="nb" data-x>닫기</button>`;$('miss').hidden=false;$('feed').scrollIntoView()};
+$('miss').addEventListener('click',e=>{if(e.target.closest('[data-x]'))$('miss').hidden=true});
+addEventListener('popstate',()=>{if(going){const x=stepDone();if(x)addStep(x);else if(idIn())history.replaceState(null,'',listUrl());return}
+const st=history.state&&history.state.n,id=st||idIn(),on=$('drw').classList.contains('on'),was=inStep;inStep=!!st;if(!id)return quietly(closeAI);openId(id);
+// 창을 연 채 주소를 직접 바꾼 경우: 앞 공고의 칸까지 지나 목록으로 돌아간 뒤 새로 쌓음
+if(on&&!st)goBack(ALL().find(y=>idOf(y)===id),was?2:1)});
+// 공고 주소 복사
+let sayT;const say=m=>{$('say').textContent=m;$('say').classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>$('say').classList.remove('on'),2600)};
+const copy=async s=>{try{await navigator.clipboard.writeText(s);return true}catch(_){const a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';$('drw').append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}};
+$('drwT').addEventListener('click',async e=>{const b=e.target.closest('[data-t]'),x=byK(aiK);if(!b||!x)return;say(await copy(location.origin+location.pathname+hashOf(x))?'공고 주소를 복사했습니다.':'복사하지 못했습니다. 주소창의 주소를 복사하시기 바랍니다.');b.focus()});
+// 밀어서 닫기: 손가락은 창 어디서나, 마우스는 제목 부분에서
+{const D=$('drw'),M=$('dim');let g=null;
+const drop=()=>{D.classList.remove('drag');M.classList.remove('drag');void D.offsetWidth;D.style.transform='';M.style.opacity=''};endDrag=()=>{g=null;if(D.classList.contains('drag'))drop()};
+D.addEventListener('pointerdown',e=>{if(!e.isPrimary){if(g){g=null;drop()}return}if(!D.classList.contains('on')||e.button||e.target.closest('a,button')||(e.pointerType==='mouse'&&!e.target.closest('header')))return;g={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,go:false,d:0}});
+D.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;
+if(!g.go){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){g=null;return}if(dx<8)return;g.go=true;D.setPointerCapture(g.id);D.classList.add('drag');M.classList.add('drag')}
+g.d=Math.max(0,dx);D.style.transform=`translateX(${g.d}px)`;M.style.opacity=Math.max(0,1-g.d/D.offsetWidth)});
+// 미는 동안 브라우저의 화면 넘기기를 막음. 막지 않으면 닫은 직후 잠깐 동안 누름이 무시됨
+D.addEventListener('touchmove',e=>{if(g&&g.go&&e.cancelable)e.preventDefault()},{passive:false});
+const end=e=>{if(!g||e.pointerId!==g.id)return;const k=g;g=null;if(!k.go)return;drop();if(e.type==='pointerup'&&(k.d>D.offsetWidth*.3||(k.d>80&&k.d/(e.timeStamp-k.t)>.6)))closeAI()};
+D.addEventListener('pointerup',end);D.addEventListener('pointercancel',end);D.addEventListener('lostpointercapture',e=>{if(e.target===D)endDrag()})}
+// 일정표 말풍선: 줄에 이미 있는 글자(작년 모집, 상태)를 그 자리에 모아 보여 줌
+{const tip=$('tip');let at='';
+const hide=()=>{at='';tip.classList.remove('on');document.querySelectorAll('.strip .hv,.mh .hv').forEach(e=>e.classList.remove('hv'))};
+const show=(row,cx)=>{const b=row.querySelector('.strip').getBoundingClientRect();if(!b.width||cx<b.left-1||cx>b.right+1)return hide();
+const m=Math.min(11,Math.max(0,Math.floor((cx-b.left)/b.width*12))),c=row.querySelectorAll('.strip i')[m];if(c.classList.contains('hv'))return;hide();
+c.classList.add('hv');document.querySelector('#tbl .mh')?.children[m].classList.add('hv');
+const fam=row.classList.contains('fam'),nm=fam?row.dataset.fam:(row.querySelector('small')?.textContent||[...row.firstElementChild.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim());
+const line=c.classList.contains('n')?'접수 중인 공고가 이 달에 마감':c.classList.contains('w')?(fam?'작년에 모집한 지역이 있는 달':'작년 모집 기간'):'작년 모집 기록 없음';
+tip.innerHTML=`<b>${m+1}월 · ${line}</b>${esc(nm)}<dl><dt>작년 모집</dt><dd>${esc(row.querySelector('.ws').textContent.replace('↗','').trim())}</dd><dt>현재 상태</dt><dd>${esc(row.querySelector('.st').textContent.trim())}</dd></dl>`;
+const q=c.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;let y=q.top-h-10;if(y<74)y=q.bottom+10;
+tip.style.transform=`translate(${Math.max(12,Math.min(innerWidth-w-12,q.left+q.width/2-w/2))}px,${y}px)`;tip.classList.add('on')};
+$('tbl').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const row=e.target.closest('.tr:not(.h)');row&&row.querySelector('.strip')?show(row,e.clientX):hide()});
+$('tbl').addEventListener('pointerleave',hide);addEventListener('scroll',hide,{passive:true});document.addEventListener('click',hide);
+// 휴대폰에서는 펼친 줄의 일정 칸을 눌러서 봄 (줄이 도로 접히지 않게 누름을 여기서 끝냄)
+$('tbl').addEventListener('click',e=>{const s=e.target.closest('.strip');if(!s||!MQ.matches)return;e.stopPropagation();show(s.closest('.tr'),e.clientX)},true)}
+// 공고와 지도 연결 (마우스에서만)
+{const J=$('jobs'),K=$('kmap'),path=n=>K.querySelector(`path[data-n="${n}"]`);
+J.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;unlink();const j=e.target.closest('.job[data-k]'),x=j&&byK(j.dataset.k);if(!x)return;
+if(!x.region||x.region==='전국'||x.region==='지역별')$('mapAll').classList.add('lk1');else KMAP.forEach(([n])=>{if(ofReg(n)(x))path(n).classList.add('lk1')})});
+K.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;unlink();const p=e.target.closest('[data-n]'),n=p&&p.dataset.n;if(!n||n===myReg)return;path(n).classList.add('lk1');const own=pick().filter(ofReg(n));
+const on=[...document.querySelectorAll('#jobs>.job[data-k]')].filter(j=>own.some(x=>keyOf(x)===j.dataset.k));on.forEach(j=>j.classList.add('lk1'));J.classList.toggle('linked',!!on.length);
+if(own.some(x=>inJ(x)!==(tab==='J')))$(tab==='J'?'tbE':'tbJ').classList.add('lk1')});
+[J,K].forEach(el=>el.addEventListener('pointerleave',unlink))}
+// 공고 주소로 바로 들어온 경우: 목록을 먼저 기록에 남겨 뒤로 가기를 누르면 목록이 나오게 함
+{const id=idIn(),x=id&&ALL().find(y=>idOf(y)===id);if(x&&!(history.state&&history.state.n)){history.replaceState(null,'',listUrl());addStep(x)}inStep=!!(history.state&&history.state.n);if(id)openId(id)}
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;if(/^https?:/i.test(a.getAttribute('href'))&&a.host!==location.host){a.target='_blank';a.rel='noopener'}});
 </script>
